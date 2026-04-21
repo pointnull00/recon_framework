@@ -1,0 +1,13 @@
+# Ignore findings
+output/
+downloads/
+js_list_for_xn.txt
+
+# Ignore secrets
+config/api_keys.py
+.env
+
+# Ignore Python junk
+__pycache__/
+*.pyc
+.venv/
