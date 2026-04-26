@@ -1,7 +1,7 @@
 import subprocess
 import json
 from core.output import save_txt, save_json, debug_log, unique_list
-from config.api_keys import CHAOS_KEY, GITHUB_TOKEN
+from config.api_keys import CHAOS_KEY
 from config.wordlists import DNS_WORDLIST
 from config.settings import (
     AMASS_TIMEOUT, AMASS_MAX_DNS_QUERIES, PUREDNS_RESOLVERS,
@@ -10,6 +10,11 @@ from config.settings import (
 )
 import requests
 import json
+import re
+import time
+import os
+from modules.github_recon import github_subdomains
+from core.utils import get_tool_timeout
 
 # =========================================================
 # ⚙️ SAFE COMMAND EXECUTION
@@ -32,15 +37,17 @@ def run_cmd(cmd, timeout=6000):
 # =========================================================
 # 🔍 TOOL WRAPPERS
 # =========================================================
-def subfinder(domain):
-    return run_cmd(f"subfinder -d {domain} -timeout {SUBFINDER_TIMEOUT} -silent")
+def subfinder(domain, base_latency=5):
+    timeout = get_tool_timeout(base_latency, "fast")
+    return run_cmd(f"subfinder -d {domain} -timeout {timeout} -silent -all")
 
 
 def assetfinder(domain):
     return run_cmd(f"assetfinder --subs-only {domain}")
 
 
-def findomain(domain):
+def findomain(domain, base_latency=5):
+    # findomain doesn't have a direct timeout flag but we can set it via cmd
     return run_cmd(f"findomain -t {domain} --threads {FINDOMAIN_THREADS} -q")
 
 
@@ -49,16 +56,16 @@ def chaos(domain):
     return run_cmd(f"/home/akram/go/bin/chaos -d {domain} -silent -key {CHAOS_KEY}")
 
 
-def amass_passive(domain):
+def amass_passive(domain, base_latency=5):
     print("[+] Running Amass (Passive - Optimized)")
-    # Increased timeout from settings for thorough discovery
-    return run_cmd(f"amass enum -passive -norecursive -timeout {AMASS_TIMEOUT} -d {domain} -silent")
+    timeout = get_tool_timeout(base_latency, "deep") # Amass is deep
+    return run_cmd(f"amass enum -passive -norecursive -timeout {timeout} -d {domain} -silent")
 
 
-def amass_active(domain):
+def amass_active(domain, base_latency=5):
     print("[+] Running Amass (Active Brute-force - Optimized)")
-    # Increased timeout and max-dns-queries from settings for better brute-forcing
-    return run_cmd(f"amass enum -active -brute -w {DNS_WORDLIST} -timeout {AMASS_TIMEOUT} -max-dns-queries {AMASS_MAX_DNS_QUERIES} -d {domain} -silent")
+    timeout = get_tool_timeout(base_latency, "deep")
+    return run_cmd(f"amass enum -active -brute -w {DNS_WORDLIST} -timeout {timeout} -max-dns-queries {AMASS_MAX_DNS_QUERIES} -d {domain} -silent")
 
 
 def subscraper(domain):
@@ -66,22 +73,20 @@ def subscraper(domain):
     return run_cmd(f"python3 /opt/subscraper/subscraper.py -d {domain} -silent")
 
 
-def github_subdomains(domain):
-    # github-subdomains has no configurable timeout/threads flags
-    return run_cmd(f"python3 /opt/github-search/github-subdomains.py -d {domain} -t {GITHUB_TOKEN}")
 
 
 
 
-def run_crtsh(domain, debug=False):
+def run_crtsh(domain, base_latency=5, debug=False):
     print("[+] Running crt.sh")
 
     subs = set()
-    # Timeout from CRTSH_TIMEOUT setting
+    # Deep timeout for crt.sh as it often hangs
+    timeout = get_tool_timeout(base_latency, "deep")
     url = f"https://crt.sh/?q=%25.{domain}&output=json"
 
     try:
-        r = requests.get(url, timeout=CRTSH_TIMEOUT)
+        r = requests.get(url, timeout=timeout)
 
         if r.status_code != 200:
             raise Exception(f"HTTP {r.status_code}")
@@ -116,30 +121,22 @@ def run_crtsh(domain, debug=False):
             print(f"[DEBUG] [crtsh error] {e}")
         return []
 
-import subprocess
-import json
-import os
-import re
-
-import subprocess
-import json
-import time
-import os
 
 
-def run_knockpy(domain, paths, debug=False):
+def run_knockpy(domain, paths, base_latency=5, debug=False):
     print("[+] Running knockpy")
 
     output_file = f"{paths['subdomains']}/knockpy.json"
 
     try:
+        timeout = get_tool_timeout(base_latency, "heavy")
         # ✅ CLEAN command (NO shell redirection)
         cmd = [
             "knockpy",
             "-d", domain,
             "--recon",
             "--json",
-            "--timeout", str(KNOCKPY_TIMEOUT),
+            "--timeout", str(timeout),
             "--threads", str(KNOCKPY_THREADS)
         ]
 
@@ -170,27 +167,37 @@ def run_knockpy(domain, paths, debug=False):
         with open(output_file, "r") as f:
             raw = f.read().strip()
 
-        # DEBUG
-        if debug:
-            print(f"[DEBUG] knockpy raw size: {len(raw)}")
+        if not raw:
+            return []
 
-        # ✅ FIX POSSIBLE GARBAGE (IMPORTANT)
-        if not raw.startswith("["):
-            raw = raw[raw.find("["):]
-
-        if not raw.endswith("]"):
-            raw = raw[:raw.rfind("]") + 1]
+        # ✅ ROBUST JSON EXTRACTION
+        start_chars = [raw.find("["), raw.find("{")]
+        start_idx = min([i for i in start_chars if i != -1] or [0])
+        
+        end_chars = [raw.rfind("]"), raw.rfind("}")]
+        end_idx = max([i for i in end_chars if i != -1] or [len(raw)])
+        
+        raw = raw[start_idx:end_idx + 1]
 
         # ✅ PARSE JSON
-        data = json.loads(raw)
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            return []
 
         subs = set()
 
-        for entry in data:
-            if isinstance(entry, dict):
-                sub = entry.get("domain")
-                if sub and domain in sub:
-                    subs.add(sub.strip())
+        # ✅ HANDLE BOTH LIST AND DICT (v9 behavior)
+        if isinstance(data, list):
+            for entry in data:
+                if isinstance(entry, dict):
+                    sub = entry.get("domain")
+                    if sub and domain in sub:
+                        subs.add(sub.strip())
+        elif isinstance(data, dict):
+            sub = data.get("domain")
+            if sub and domain in sub:
+                subs.add(sub.strip())
 
         print(f"[+] knockpy: {len(subs)}")
         return list(subs)
@@ -204,21 +211,76 @@ def run_knockpy(domain, paths, debug=False):
 # =========================================================
 import urllib.request
 def brute_force_subdomains(subs, domain, paths, debug=False):
-    print("[+] Generating DNS permutations & running puredns")
+    print("[+] Generating DNS permutations (Advanced Mode)")
     
-    words = ["api", "dev", "staging", "test", "v1", "v2", "admin", "dashboard", "portal", "internal", "mail", "vpn", "cdn"]
+    # 📝 MASSIVE HIGH-PROBABILITY KEYWORDS (250+)
+    words = [
+        # --- Core & Common ---
+        "api", "dev", "staging", "test", "v1", "v2", "admin", "dashboard", "portal", "internal", 
+        "mail", "vpn", "cdn", "sso", "auth", "login", "register", "signup", "shop", "store", 
+        "blog", "news", "support", "help", "docs", "devops", "k8s", "docker", "jenkins", "git", 
+        "gitlab", "github", "jira", "confluence", "slack", "discord", "zoom", "teams", "meet",
+        
+        # --- Infrastructure & Cloud ---
+        "cloud", "storage", "s3", "bucket", "assets", "static", "img", "media", "video", "stream", 
+        "aws", "azure", "gcp", "do", "linode", "vultr", "heroku", "vercel", "netlify", "cloudflare", 
+        "fastly", "akamai", "bastion", "jump", "ssh", "gateway", "lb", "proxy", "edge", "k8s",
+        "kubernetes", "cluster", "node", "pod", "registry", "helm", "terraform", "ansible",
+        
+        # --- Environments ---
+        "prod", "production", "uat", "qa", "demo", "sandbox", "beta", "alpha", "old", "new", 
+        "legacy", "backup", "archive", "preprod", "nonprod", "stg", "stg1", "stg2", "dev1", "dev2",
+        "local", "localhost", "site", "web", "www2", "www3", "pub", "public", "priv", "private",
+        
+        # --- Database & Tech ---
+        "sql", "db", "database", "redis", "elastic", "mongo", "pg", "mysql", "vault", "vault-api", 
+        "prometheus", "grafana", "kibana", "log", "logs", "monitor", "status", "health", "check", 
+        "callback", "webhook", "secure", "ssm", "secret", "private", "corp", "office", "intra", 
+        "intranet", "search", "index", "cache", "broker", "queue", "mq", "kafka", "rabbit",
+        
+        # --- Regional ---
+        "us", "uk", "eu", "asia", "jp", "de", "fr", "ca", "au", "br", "in", "cn", "east", "west",
+        "north", "south", "central", "dc", "region", "zone", "cluster1", "cluster2",
+        
+        # --- Departmental & Business ---
+        "hr", "finance", "legal", "sales", "marketing", "pr", "rnd", "engineering", "ops", "tech",
+        "corp", "enterprise", "partner", "affiliate", "customer", "client", "service", "billing", 
+        "pay", "payment", "stripe", "paypal", "checkout", "cart", "order", "invoice", "hrportal",
+        
+        # --- Communication & Security ---
+        "mailer", "sendgrid", "mailgun", "mfa", "imap", "pop3", "smtp", "owa", "autodiscover", 
+        "sip", "voip", "mobile", "ios", "android", "m", "api-gateway", "microservice", "auth-api", 
+        "user-api", "soc", "siem", "splunk", "okta", "duo", "sentinel", "crowdstrike", "qualys", 
+        "nessus", "nexpose", "firewall", "vpn1", "vpn2", "fortigate", "cisco", "anyconnect"
+    ]
+    
     permutations = set()
     
+    # 🧠 SMART PERMUTATION LOGIC
     for sub in subs:
         prefix = sub.replace(f".{domain}", "")
         if prefix == sub or prefix == domain:
             continue
             
         for w in words:
+            # Hyphenated (e.g., api-dev.target.com)
             permutations.add(f"{w}-{prefix}.{domain}")
             permutations.add(f"{prefix}-{w}.{domain}")
-            permutations.add(f"{w}.{sub}")
             
+            # Nested (e.g., api.dev.target.com)
+            permutations.add(f"{w}.{sub}")
+            permutations.add(f"{sub}.{w}")
+            
+            # Concatenated (e.g., apidev.target.com)
+            permutations.add(f"{w}{prefix}.{domain}")
+            permutations.add(f"{prefix}{w}.{domain}")
+            
+        # Numeric increments (e.g., api1, api-01)
+        for i in range(1, 4):
+            permutations.add(f"{prefix}{i}.{domain}")
+            permutations.add(f"{prefix}-0{i}.{domain}")
+
+    # Add base words to domain
     for w in words:
         permutations.add(f"{w}.{domain}")
         
@@ -240,14 +302,15 @@ def brute_force_subdomains(subs, domain, paths, debug=False):
             return []
             
     out_file = f"{paths['subdomains']}/puredns.txt"
+    # puredns resolve with silence and quiet mode
     cmd = f"/home/akram/go/bin/puredns resolve {perm_file} -r {resolvers_file} -w {out_file} -q"
     
     try:
         subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if os.path.exists(out_file):
             with open(out_file, "r") as f:
-                valid_subs = [line.strip() for line in f if line.strip()]
-            print(f"[+] puredns found {len(valid_subs)} hidden subdomains")
+                valid_subs = [line.strip() for line in f if line.strip() and domain in line]
+            print(f"[+] puredns found {len(valid_subs)} hidden subdomains via permutations")
             return valid_subs
     except Exception as e:
         if debug: print(f"[DEBUG] puredns error: {e}")
@@ -283,7 +346,7 @@ def clean_subdomains(subs, domain):
 # =========================================================
 # 🧠 MAIN ENUMERATION ENGINE
 # =========================================================
-def enumerate_subdomains(domain, paths, debug=False):
+def enumerate_subdomains(domain, paths, debug=False, base_latency=5):
     print(f"\n[+] Subdomain enumeration: {domain}")
 
     results = {}
@@ -291,16 +354,16 @@ def enumerate_subdomains(domain, paths, debug=False):
     # ----------------------------
     # ⚡ FAST PASS (quick tools)
     # ----------------------------
-    results["subfinder"] = subfinder(domain)
+    results["subfinder"] = subfinder(domain, base_latency=base_latency)
     results["assetfinder"] = assetfinder(domain)
-    results["findomain"] = findomain(domain)
+    results["findomain"] = findomain(domain, base_latency=base_latency)
 
     # ----------------------------
     # 🔎 EXTENDED PASS
     # ----------------------------
     results["chaos"] = chaos(domain)
-    results["amass_passive"] = amass_passive(domain)
-    results["crtsh"] = run_crtsh(domain)
+    results["amass_passive"] = amass_passive(domain, base_latency=base_latency)
+    results["crtsh"] = run_crtsh(domain, base_latency=base_latency)
     results["subscraper"] = subscraper(domain)
     results["github"] = github_subdomains(domain)
 
@@ -311,7 +374,7 @@ def enumerate_subdomains(domain, paths, debug=False):
 
     if total_fast < 50:
         print("[+] Running knockpy (low results fallback)")
-        results["knockpy"] = run_knockpy(domain, paths, debug)
+        results["knockpy"] = run_knockpy(domain, paths, base_latency=base_latency, debug=debug)
     else:
         results["knockpy"] = []
 
@@ -319,7 +382,7 @@ def enumerate_subdomains(domain, paths, debug=False):
     # 💥 HEAVY ACTIVE PASS (Amass Active)
     # ----------------------------
     # We run this after passive to ensure we hit hidden subdomains
-    results["amass_active"] = amass_active(domain)
+    results["amass_active"] = amass_active(domain, base_latency=base_latency)
 
     # ----------------------------
     # 🐞 DEBUG OUTPUT
@@ -349,7 +412,7 @@ def enumerate_subdomains(domain, paths, debug=False):
         final_subs = unique_list(final_subs + hidden_subs)
         final_subs = clean_subdomains(final_subs, domain)
 
-    print(f"\n[🔥] FINAL UNIQUE SUBDOMAINS: {len(final_subs)}")
+    # (Removed redundant print as main.py handles the summary)
 
     # ----------------------------
     # 💾 SAVE

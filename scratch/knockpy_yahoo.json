@@ -1,0 +1,4763 @@
+[
+  {
+    "domain": "3p-geo.yahoo.com",
+    "ip": [
+      "188.125.72.139",
+      "2a00:1288:110:c204::b000"
+    ],
+    "http": [
+      301,
+      "https://3p-geo.yahoo.com/",
+      "ATS",
+      8,
+      null,
+      "redirect",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      3163,
+      null,
+      "<!doctype html public \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\"> <html><head><title>Yahoo - 404 Not Found</title><style> /* nn4 hide */ /*/*/ body {font:small/1.2em arial,helvetica,clean,sans-serif;font:x-small;text-align:center;}table {font-size:inherit;font:x-small;} html",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-02",
+      "yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "360.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://creators.yahoo.com/",
+      "ATS",
+      4412,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://creators.yahoo.com/",
+      "ATS",
+      4413,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "yahoo.com",
+    "ip": [
+      "74.6.231.20",
+      "74.6.143.26",
+      "74.6.231.21",
+      "98.137.11.164",
+      "98.137.11.163",
+      "74.6.143.25",
+      "2001:4998:24:120d::1:0",
+      "2001:4998:44:3507::8000",
+      "2001:4998:44:3507::8001",
+      "2001:4998:24:120d::1:1",
+      "2001:4998:124:1507::f001",
+      "2001:4998:124:1507::f000"
+    ],
+    "http": [
+      301,
+      "https://yahoo.com/",
+      "ATS",
+      8,
+      null,
+      "redirect",
+      null
+    ],
+    "https": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      8,
+      null,
+      "redirect",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-08-26",
+      "yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ],
+    "scan_notes": [
+      "AXFR on root domain: failed (3 NS checked)."
+    ],
+    "axfr": {
+      "domain": "yahoo.com",
+      "status": "failed",
+      "checks": [
+        {
+          "ns": "ns1.yahoo.com",
+          "status": "failed",
+          "record_count": null,
+          "error": "ValueError: "
+        },
+        {
+          "ns": "ns2.yahoo.com",
+          "status": "failed",
+          "record_count": null,
+          "error": "ValueError: "
+        },
+        {
+          "ns": "ns3.yahoo.com",
+          "status": "failed",
+          "record_count": null,
+          "error": "ValueError: "
+        }
+      ]
+    }
+  },
+  {
+    "domain": "1ns.yahoo.com",
+    "ip": [
+      "74.6.35.130",
+      "2001:4998:c:fe2f:726f:636b:6f:6e0a"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "a43.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.228"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "a44.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.229"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ae-11.pat1.bfz.yahoo.com",
+    "ip": [
+      "209.191.64.83",
+      "2001:4998:f00d:208::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ae-9.pat2.laz.yahoo.com",
+    "ip": [
+      "209.191.64.247",
+      "2001:4998:f002:213::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ae-12.pat1.dnx.yahoo.com",
+    "ip": [
+      "209.191.68.1",
+      "2001:4998:f00d:224::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ae-3.pat1.pao.yahoo.com",
+    "ip": [
+      "209.191.65.34",
+      "2001:4998:f002:1::"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ae-7-d101.msr2.sg3.yahoo.com",
+    "ip": [
+      "106.10.133.132",
+      "2406:2000:e4:39::a2"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "au.blog.360.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4420,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "au.cgi.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4781,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4782,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "au.celebrity.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://au.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://au.yahoo.com/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src2.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "au.horoscopes.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://au.lifestyle.yahoo.com/horoscopes/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://au.lifestyle.yahoo.com/horoscopes/",
+      "ATS",
+      4423,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src4.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "api.metis.ops.corp.yahoo.com",
+    "ip": [
+      "98.136.206.193",
+      "98.139.254.116",
+      "98.139.254.117",
+      "98.139.254.115",
+      "98.136.206.192",
+      "98.139.254.114"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "apac-dtp-3p.ybp.yahoo.com",
+    "ip": [
+      "18.140.120.154",
+      "54.251.44.29",
+      "54.151.197.210",
+      "47.128.207.24",
+      "2406:da18:7c7:7501:75a7:7e3c:76c6:42ca",
+      "2406:da18:7c7:7501:42d4:a610:67a5:9b4b",
+      "2406:da18:7c7:7500:3b3e:c92e:b84e:1613",
+      "2406:da18:7c7:7500:9084:1880:790a:c130"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      "awselb/2.0",
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-10-14",
+      "*.ybp.yahoo.com",
+      [
+        "TLS 1.2"
+      ]
+    ]
+  },
+  {
+    "domain": "b16.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.201"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b15.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.200"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b18.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.203"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b19.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.204"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b21.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.206"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b22.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.207"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b23.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.208"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b24.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.209"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b25.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.210"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b26.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.211"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b27.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.212"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b28.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.213"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b29.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.214"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b30.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.215"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b31.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.216"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b32.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.217"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b33.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.218"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "b34.f51.ymdb.a4e.yahoo.com",
+    "ip": [
+      "98.137.82.219"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "blog.360.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4417,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4418,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "briefcase.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://creators.yahoo.com/",
+      "ATS",
+      4418,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://creators.yahoo.com/",
+      "ATS",
+      4419,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ca.360.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4415,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "cbr1.corp.loz.yahoo.com",
+    "ip": [
+      "2a00:1288:ef93::a:1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ca.blog.360.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4420,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "bskyb-carddav.address.yahoo.com",
+    "ip": [
+      "87.248.100.136",
+      "87.248.100.137",
+      "2a00:1288:110:c304::1000",
+      "2a00:1288:110:c304::1001"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4762,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      401,
+      null,
+      "ATS",
+      380,
+      null,
+      "<html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html;charset=ISO-8859-1\"/> <title>Error 401 Unauthorized</title> </head> <body><h2>HTTP ERROR 401 Unauthorized</h2> <table> <tr><th>URI:</th><td>/progrss/</td></tr> <tr><th>STATUS:</th><td>401</td></tr> <tr><th>MESSAGE:</th><td>Unauthorized",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-10-07",
+      "carddav.address.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "bas1-1-edg.cha.yahoo.com",
+    "ip": [
+      "69.147.68.254",
+      "2001:4998:60:1ff::a1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "calendar.yahoo.com",
+    "ip": [
+      "87.248.119.252",
+      "87.248.119.251",
+      "2a00:1288:80:807::2",
+      "2a00:1288:80:807::1"
+    ],
+    "http": [
+      301,
+      "https://calendar.yahoo.com/",
+      "ATS",
+      309,
+      null,
+      "<HTML> <HEAD> <TITLE>Document Has Moved</TITLE> </HEAD> <BODY BGCOLOR=\"white\" FGCOLOR=\"black\"> <H1>Document Has Moved</H1> <HR> <FONT FACE=\"Helvetica,Arial\"><B> Description: The document you requested has moved to a new location. The new location is \"https://calendar.yahoo.com/\". </B></FONT> <HR> </",
+      null
+    ],
+    "https": [
+      200,
+      null,
+      "ATS",
+      262901,
+      null,
+      "<html style=\"height:100%\" dir=ltr><head><link rel=\"stylesheet\" type=\"text/css\" href=\"https://s.yimg.com/nq/ep/1.0.1697/bundle/ltr/calendar.css\"/><style>:root,html[data-color-scheme=dark] [data-maintain-color],html[data-color-theme-enabled] [data-color-scheme=light],html[data-color-theme-enabled][dat",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "cer2.corp.ir2.yahoo.com",
+    "ip": [
+      "46.228.35.33",
+      "2a00:1288:ef98:7eff::a:1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "credstore-stage-staging.v2-prod1-gq1.omega.corp.yahoo.com",
+    "ip": [
+      "67.195.65.143"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "datahub-api.urs.yahoo.com",
+    "ip": [
+      "63.250.207.76"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "config.ydod.vip.a4e.yahoo.com",
+    "ip": [
+      "98.137.83.49"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "debates.news.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "https://news.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://news.yahoo.com/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src2.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de.blog.360.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4420,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de.360.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4415,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "dcometrics.ops.corp.yahoo.com",
+    "ip": [
+      "67.195.65.143"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "dek.ckms.yahoo.com",
+    "ip": [
+      "74.6.142.38"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "education.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://www.academy.yahooinc.com/student/catalog",
+      "ATS",
+      4418,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://www.academy.yahooinc.com/student/catalog",
+      "ATS",
+      4419,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "egr4-4-grc.gq1.yahoo.com",
+    "ip": [
+      "98.137.72.3",
+      "2001:4998:c:5c03::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "e6.ycpi.sgb.yahoo.com",
+    "ip": [
+      "180.222.114.205",
+      "2406:2000:98:803::1001"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4750,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4751,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "es.beta.messenger.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4792,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4793,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "et16-1.bas3-1-edg.cha.yahoo.com",
+    "ip": [
+      "69.147.68.158",
+      "2001:4998:60:429::"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "et21-1.bas4-1-edg.sgb.yahoo.com",
+    "ip": [
+      "180.222.112.66",
+      "2406:2000:98:610::"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "et6-1.egr5-141-pdb.gq1.yahoo.com",
+    "ip": [
+      "67.195.150.139",
+      "2001:4998:c:be38::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "fab6-1-sat.bf1.yahoo.com",
+    "ip": [
+      "98.139.131.247"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ec2.ycpi.dca.yahoo.com",
+    "ip": [
+      "69.147.95.10",
+      "2001:4998:14:80c::7000"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4753,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4754,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-05-06",
+      "*.ec.yimg.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "fr.advertising.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4789,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4790,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "fr.blog.360.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4420,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "g.ca.sports.yahoo.com",
+    "ip": [
+      "87.248.119.251",
+      "87.248.119.252",
+      "2a00:1288:80:807::2",
+      "2a00:1288:80:807::1"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4750,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4753,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ha1.vl-123.bas-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.33"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "hk.7-eleven.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4786,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4787,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-16",
+      "src7.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ha1.vl-129.usw1-1-lbb.ne1.yahoo.com",
+    "ip": [
+      "98.138.3.129",
+      "2001:4998:44:3321::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ha2.vl-107.bas-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.130"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ha2.vl-123.bas-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.34"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "hk.blog.search.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://hk.forum.search.yahoo.com/",
+      "ATS",
+      4423,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://hk.forum.search.yahoo.com/",
+      "ATS",
+      4424,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src3.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ha2.vl-124.bas-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.66"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "hk.video.news.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://hk.news.yahoo.com/video/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://hk.news.yahoo.com/video/",
+      "ATS",
+      4423,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "it.notepad.yahoo.com",
+    "ip": [
+      "87.248.119.252",
+      "87.248.119.251",
+      "2a00:1288:80:807::1",
+      "2a00:1288:80:807::2"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4749,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4750,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "it.videogames.games.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://it.videogiochi.yahoo.com/",
+      "ATS",
+      4428,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://it.videogiochi.yahoo.com/",
+      "ATS",
+      4429,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "kr.promotion.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4787,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4788,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "imap-bskyb.mail.yahoo.com",
+    "ip": [
+      "87.248.103.8",
+      "212.82.101.24"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "img.3721.yahoo.com",
+    "ip": [
+      "202.43.217.98",
+      "202.43.217.100",
+      "202.43.217.97",
+      "202.43.217.99",
+      "202.43.217.119",
+      "202.43.217.117",
+      "202.43.217.118"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "jimap.imap.mail.yahoo.com",
+    "ip": [
+      "212.82.101.24",
+      "87.248.103.8"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "l83.members.bf1.yahoo.com",
+    "ip": [
+      "98.139.147.10",
+      "2001:4998:58:a12::2009"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lbx1-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.145"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lbx2-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.146"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lo0.cbr1.corp.loz.yahoo.com",
+    "ip": [
+      "2a00:1288:ef93::a:1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lef12-1-pda.gq1.yahoo.com",
+    "ip": [
+      "74.6.36.27",
+      "2001:4998:c:2e1b::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lef7-1-pda.gq1.yahoo.com",
+    "ip": [
+      "74.6.36.22",
+      "2001:4998:c:2e16::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lo0.pat1.gqb.yahoo.com",
+    "ip": [
+      "216.115.111.13",
+      "2001:4998:f00f:1ff::a:1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lo0.tor10-21-owa.ne1.yahoo.com",
+    "ip": [
+      "216.252.114.148",
+      "2001:4998:44:2a14::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lo0.tor12-37-owa.ne1.yahoo.com",
+    "ip": [
+      "216.252.114.164",
+      "2001:4998:44:2a24::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "lo0.tor127-167-grc.ne1.yahoo.com",
+    "ip": [
+      "98.137.216.166",
+      "2001:4998:44:6ca6::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "mg206.mail.yahoo.com",
+    "ip": [
+      "87.248.119.251",
+      "87.248.119.252",
+      "2a00:1288:80:807::2",
+      "2a00:1288:80:807::1"
+    ],
+    "http": [
+      301,
+      "https://mail.yahoo.com/d",
+      "ATS",
+      306,
+      null,
+      "<HTML> <HEAD> <TITLE>Document Has Moved</TITLE> </HEAD> <BODY BGCOLOR=\"white\" FGCOLOR=\"black\"> <H1>Document Has Moved</H1> <HR> <FONT FACE=\"Helvetica,Arial\"><B> Description: The document you requested has moved to a new location. The new location is \"https://mail.yahoo.com/d\". </B></FONT> <HR> </BOD",
+      null
+    ],
+    "https": [
+      301,
+      "https://mail.yahoo.com/",
+      "ATS",
+      305,
+      null,
+      "<HTML> <HEAD> <TITLE>Document Has Moved</TITLE> </HEAD> <BODY BGCOLOR=\"white\" FGCOLOR=\"black\"> <H1>Document Has Moved</H1> <HR> <FONT FACE=\"Helvetica,Arial\"><B> Description: The document you requested has moved to a new location. The new location is \"https://mail.yahoo.com/\". </B></FONT> <HR> </BODY",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "media-router1.prod.media.yahoo.com",
+    "ip": [
+      "87.248.100.208",
+      "2a00:1288:110:c305::1:4000"
+    ],
+    "http": [
+      301,
+      "https://media-router1.prod.media.yahoo.com/",
+      "ATS",
+      8,
+      null,
+      "redirect",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4884,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-07-22",
+      "yho.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "mim.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      4412,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      4413,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "mx.play.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      4417,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "lo0.tor149-165-grc.bf2.yahoo.com",
+    "ip": [
+      "74.6.102.164",
+      "2001:4998:124:34a4::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "onramp.dh.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://git.ouryahoo.com/pages/dhrainbow/dhrainbow-provisioning/legacy-redirect/?from=",
+      "ATS",
+      4418,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://git.ouryahoo.com/pages/dhrainbow/dhrainbow-provisioning/legacy-redirect/?from=",
+      "ATS",
+      4419,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src4.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "lo0.tor96-112-grc.bf2.yahoo.com",
+    "ip": [
+      "74.6.102.111",
+      "2001:4998:124:346f::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "pe.everything.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "http://pe.sitios.yahoo.com/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://pe.sitios.yahoo.com/",
+      "ATS",
+      4423,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src2.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "maktoob.screen.yahoo.com",
+    "ip": [
+      "87.248.100.208",
+      "2a00:1288:110:c305::1:4000"
+    ],
+    "http": [
+      301,
+      "https://maktoob.screen.yahoo.com/",
+      "ATS",
+      8,
+      null,
+      "redirect",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4874,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-07-22",
+      "yho.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "no.search.yahoo.com",
+    "ip": [
+      "212.82.100.137",
+      "2a00:1288:110:c104::2000"
+    ],
+    "http": [
+      301,
+      "https://no.search.yahoo.com/",
+      "ATS",
+      25,
+      null,
+      "301 Permanent Redirection",
+      null
+    ],
+    "https": [
+      200,
+      null,
+      "ATS",
+      74357,
+      null,
+      "<!doctype html><html id=\"atomic\" class=\"NoJs\" lang=\"no-NO\"><head><meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"><title>Yahoo Søk – Internett-søk</title><meta name=\"description\" content=\"Søkemotoren som hjelper deg med å finne akkurat det du leter etter. Finn den mest relevante in",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-07-22",
+      "*.search.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "rc.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4777,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4778,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "restaurants.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4786,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4787,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "qc.babelfish.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://qc.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://qc.yahoo.com/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "nqsrx01.vpg.nqs.yahoo.com",
+    "ip": [
+      "68.142.252.160",
+      "2001:4998:10:3::1000"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "sg.yahoo.com",
+    "ip": [
+      "87.248.119.252",
+      "87.248.119.251",
+      "2a00:1288:80:807::2",
+      "2a00:1288:80:807::1"
+    ],
+    "http": [
+      301,
+      "https://sg.yahoo.com/",
+      "ATS",
+      303,
+      null,
+      "<HTML> <HEAD> <TITLE>Document Has Moved</TITLE> </HEAD> <BODY BGCOLOR=\"white\" FGCOLOR=\"black\"> <H1>Document Has Moved</H1> <HR> <FONT FACE=\"Helvetica,Arial\"><B> Description: The document you requested has moved to a new location. The new location is \"https://sg.yahoo.com/\". </B></FONT> <HR> </BODY>",
+      null
+    ],
+    "https": [
+      200,
+      null,
+      "ATS",
+      500830,
+      null,
+      "<!DOCTYPE html><html lang=\"en-SG\"><head><meta charSet=\"utf-8\"/><link href=\"//ncp-gw-frontpage.media.yahoo.com\" rel=\"dns-prefetch\"/><link href=\"//nexus-gateway-prod.media.yahoo.com\" rel=\"dns-prefetch\"/><link href=\"//s.yimg.com\" rel=\"dns-prefetch\"/><link href=\"//geo.yahoo.com\" rel=\"dns-prefetch\"/><lin",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "si.mail.yahoo.com",
+    "ip": [
+      "87.248.100.136",
+      "87.248.100.137",
+      "2a00:1288:110:c304::1000",
+      "2a00:1288:110:c304::1001"
+    ],
+    "http": [
+      301,
+      "https://mail.yahoo.com/",
+      "ATS",
+      305,
+      null,
+      "<HTML> <HEAD> <TITLE>Document Has Moved</TITLE> </HEAD> <BODY BGCOLOR=\"white\" FGCOLOR=\"black\"> <H1>Document Has Moved</H1> <HR> <FONT FACE=\"Helvetica,Arial\"><B> Description: The document you requested has moved to a new location. The new location is \"https://mail.yahoo.com/\". </B></FONT> <HR> </BODY",
+      null
+    ],
+    "https": [
+      302,
+      "https://login.yahoo.com?.src=ym&pspid=159600001&activity=mail-direct&.lang=sl-SI&.intl=si&.done=https%3A%2F%2Fsi.mail.yahoo.com%2Fd",
+      "ATS",
+      153,
+      null,
+      "Found. Redirecting to https://login.yahoo.com?.src=ym&pspid=159600001&activity=mail-direct&.lang=sl-SI&.intl=si&.done=https%3A%2F%2Fsi.mail.yahoo.com%2Fd",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "prop1.vip.in.yahoo.com",
+    "ip": [
+      "121.101.146.134"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ra2-cld.dns.gq1.yahoo.com",
+    "ip": [
+      "67.195.10.203",
+      "2001:4998:c:8102::5000"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "siteexplorer.search.yahoo.com",
+    "ip": [
+      "87.248.119.251",
+      "87.248.119.252",
+      "2a00:1288:80:807::1",
+      "2a00:1288:80:807::2"
+    ],
+    "http": [
+      404,
+      null,
+      "ATS",
+      4760,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      404,
+      null,
+      "ATS",
+      4761,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-05-27",
+      "*.www.yahoo.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "spn1-2-grc.gq1.yahoo.com",
+    "ip": [
+      "98.137.76.64",
+      "2001:4998:c:5e40::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "spn9-1-grc.gq1.yahoo.com",
+    "ip": [
+      "98.137.76.8",
+      "2001:4998:c:5e08::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "star.smtp.mail.yahoo.com",
+    "ip": [
+      "87.248.97.34"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "te-8-4.bas1-1-edg.a4e.yahoo.com",
+    "ip": [
+      "216.115.96.96"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tftp1.ops.bf2.yahoo.com",
+    "ip": [
+      "74.6.96.141",
+      "2001:4998:124:9::100"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tftp1.ops.sga.yahoo.com",
+    "ip": [
+      "106.10.192.78",
+      "2406:2000:e4:a21::4000"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tftp1.ops.sgy.yahoo.com",
+    "ip": [
+      "203.84.209.138",
+      "2406:2000:f01f:1fe::100"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor112-128-pdb.gq1.yahoo.com",
+    "ip": [
+      "67.195.148.127",
+      "2001:4998:c:647f::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor203-232-pda.ir2.yahoo.com",
+    "ip": [
+      "217.146.184.231",
+      "2a00:1288:110:ae7::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor276-422-pda.gq1.yahoo.com",
+    "ip": [
+      "74.6.39.165",
+      "2001:4998:c:2da5::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor277-329-pda.bf2.yahoo.com",
+    "ip": [
+      "74.6.127.72",
+      "2001:4998:124:2d48::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor278-399-pda.bf1.yahoo.com",
+    "ip": [
+      "74.6.253.142",
+      "2001:4998:58:4d8e::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor282-428-pda.gq1.yahoo.com",
+    "ip": [
+      "74.6.39.171",
+      "2001:4998:c:2dab::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor290-414-pda.bf1.yahoo.com",
+    "ip": [
+      "74.6.253.157",
+      "2001:4998:58:4d9d::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor350-478-pda.bf1.yahoo.com",
+    "ip": [
+      "74.6.253.221",
+      "2001:4998:58:4ddd::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor5-35-pda.ne1.yahoo.com",
+    "ip": [
+      "98.137.80.34",
+      "2001:4998:44:5422::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tw.omg.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://tw.celebrity.yahoo.com/",
+      "ATS",
+      4415,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://tw.celebrity.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src2.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "tor77-93-pda.bf1.yahoo.com",
+    "ip": [
+      "74.6.252.92",
+      "2001:4998:58:4c5c::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "tor71-87-pda.bf1.yahoo.com",
+    "ip": [
+      "74.6.252.86",
+      "2001:4998:58:4c56::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "uk.360.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://uk.yahoo.com/",
+      "ATS",
+      4415,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://uk.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-16",
+      "src6.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "tor69-127-pdb.bf1.yahoo.com",
+    "ip": [
+      "72.30.24.126",
+      "2001:4998:58:3c7e::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "uk.live.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://www.yahoo.com/",
+      "ATS",
+      4417,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src2.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "uk.biz.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "https://uk.finance.yahoo.com/",
+      "ATS",
+      4415,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://uk.finance.yahoo.com/",
+      "ATS",
+      4416,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "uk.blog.360.yahoo.com",
+    "ip": [
+      "13.248.158.7",
+      "76.223.84.192"
+    ],
+    "http": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4420,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://profiles.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "uk.118800.yahoo.com",
+    "ip": [
+      "217.12.1.121"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "usw13-263-pdb.ne1.yahoo.com",
+    "ip": [
+      "216.252.121.6",
+      "2001:4998:44:6506::1"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vl-107.bas1-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.131"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vl-122.bas1-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.2"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vl-107.bas2-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.132"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vl-123.bas1-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.35"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vn.360plus.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "https://vn.yahoo.com/",
+      "ATS",
+      4419,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "https://vn.yahoo.com/",
+      "ATS",
+      4420,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "vl-123.bas2-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.36"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vl-124.bas2-1-edg.a4e.yahoo.com",
+    "ip": [
+      "98.137.87.68"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "vl-224.bas2-1-flk.tp2.yahoo.com",
+    "ip": [
+      "202.165.111.132",
+      "2406:2000:ec:81d::a2"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "world.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://everything.yahoo.com/world/",
+      "ATS",
+      4414,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://everything.yahoo.com/world/",
+      "ATS",
+      4415,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "vsplunkidx34.vpg.gq1.yahoo.com",
+    "ip": [
+      "68.180.202.58",
+      "2001:4998:c:2976::1011"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "www.uk.local.yahoo.com",
+    "ip": [
+      "76.223.84.192",
+      "13.248.158.7"
+    ],
+    "http": [
+      301,
+      "http://uk.local.yahoo.com/",
+      "ATS",
+      4421,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "https": [
+      301,
+      "http://uk.local.yahoo.com/",
+      "ATS",
+      4422,
+      null,
+      "<!DOCTYPE html> <html lang=\"en-us\"> <head> <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"> <meta charset=\"utf-8\"> <title>Yahoo</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,minimal-ui\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <st",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-09-09",
+      "src1.yahoo.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "winmetro.smtp.mail.yahoo.com",
+    "ip": [
+      "87.248.97.34"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ydqa1-zk1.messaging.bf1.yahoo.com",
+    "ip": [
+      "2001:4998:58:a983::45e"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectError: All connection attempts failed"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ws1.local.vip.tw1.yahoo.com",
+    "ip": [
+      "119.160.243.108"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]

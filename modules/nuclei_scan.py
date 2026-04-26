@@ -1,14 +1,23 @@
 import subprocess
-from core.output import save_txt, debug_log
 import os
-from config.settings import NUCLEI_TIMEOUT, NUCLEI_CONCURRENCY, NUCLEI_RATE_LIMIT, NUCLEI_RETRIES
-
+from core.output import debug_log
+from config.settings import NUCLEI_RATE_LIMIT, NUCLEI_CONCURRENCY, NUCLEI_RETRIES
+from core.utils import get_tool_timeout
 
 # =========================================================
 # 🚀 NUCLEI MODULE (SMART + LOW NOISE)
 # =========================================================
-def run_nuclei(targets, paths, debug=False):
+def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=False, base_latency=5):
     print("\n[+] Running Nuclei (Smart Scan)\n")
+    
+    timeout = get_tool_timeout(base_latency, "deep")
+    # Nuclei -timeout is per-request, usually much shorter (e.g. 5-10s)
+    # We'll use a scaled per-request timeout
+    req_timeout = max(5, min(15, base_latency * 2))
+    
+    # Use provided values or fall back to defaults from settings
+    rl = rate_limit if rate_limit else NUCLEI_RATE_LIMIT
+    cc = concurrency if concurrency else NUCLEI_CONCURRENCY
 
     if not targets:
         print("[!] No targets for nuclei")
@@ -29,9 +38,9 @@ def run_nuclei(targets, paths, debug=False):
             "nuclei",
             "-l", targets_file,
             "-severity", "medium,high,critical",
-            "-rl", str(NUCLEI_RATE_LIMIT),
-            "-c", str(NUCLEI_CONCURRENCY),
-            "-timeout", "5",      # per-request timeout (seconds)
+            "-rl", str(rl),
+            "-c", str(cc),
+            "-timeout", str(req_timeout),      # dynamic per-request timeout
             "-retries", str(NUCLEI_RETRIES),
             "-mhe", "10",
             "-silent",
@@ -43,7 +52,7 @@ def run_nuclei(targets, paths, debug=False):
             cmd,
             capture_output=True,
             text=True,
-            timeout=NUCLEI_TIMEOUT
+            timeout=timeout * 10 # Total scan timeout (much larger)
         )
 
         # ✅ Read results from file since nuclei saved them there
@@ -55,6 +64,20 @@ def run_nuclei(targets, paths, debug=False):
         if debug:
             debug_log("nuclei stdout", result.stdout)
             debug_log("nuclei stderr", result.stderr)
+
+        # 📝 SAVE HUMAN-READABLE VULNERABILITY REPORT
+        vuln_report = f"{paths['fuzzing']}/vulnerability_report.txt"
+        with open(vuln_report, "w") as f:
+            f.write(f"🛡️ VULNERABILITY REPORT: {domain}\n")
+            f.write("=" * 60 + "\n\n")
+            if not output_lines:
+                f.write("No vulnerabilities found (Medium/High/Critical severity).\n")
+            else:
+                f.write(f"🔥 Total Findings: {len(output_lines)}\n")
+                f.write("-" * 60 + "\n")
+                for line in output_lines:
+                    f.write(f"• {line}\n")
+            f.write("\n" + "=" * 60 + "\n")
 
         print(f"[+] Nuclei findings: {len(output_lines)}")
 

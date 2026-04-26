@@ -1,0 +1,63 @@
+{
+  "domain": "google.com",
+  "ip": [
+    "142.250.181.206",
+    "2a00:1450:4006:81f::200e"
+  ],
+  "http": [
+    301,
+    "http://www.google.com/",
+    "gws",
+    219,
+    null,
+    "<HTML><HEAD><meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\"> <TITLE>301 Moved</TITLE></HEAD><BODY> <H1>301 Moved</H1> The document has moved <A HREF=\"http://www.google.com/\">here</A>. </BODY></HTML>",
+    null
+  ],
+  "https": [
+    301,
+    "https://www.google.com/",
+    "gws",
+    220,
+    null,
+    "<HTML><HEAD><meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\"> <TITLE>301 Moved</TITLE></HEAD><BODY> <H1>301 Moved</H1> The document has moved <A HREF=\"https://www.google.com/\">here</A>. </BODY></HTML>",
+    null
+  ],
+  "cert": [
+    true,
+    "2026-06-22",
+    "*.google.com",
+    [
+      "TLS 1.0",
+      "TLS 1.1",
+      "TLS 1.2",
+      "TLS 1.3"
+    ]
+  ],
+  "scan_notes": [
+    "AXFR on root domain: failed (3 NS checked)."
+  ],
+  "axfr": {
+    "domain": "google.com",
+    "status": "failed",
+    "checks": [
+      {
+        "ns": "ns1.google.com",
+        "status": "failed",
+        "record_count": null,
+        "error": "ValueError: "
+      },
+      {
+        "ns": "ns2.google.com",
+        "status": "failed",
+        "record_count": null,
+        "error": "ValueError: "
+      },
+      {
+        "ns": "ns3.google.com",
+        "status": "failed",
+        "record_count": null,
+        "error": "ValueError: "
+      }
+    ]
+  }
+}

@@ -1,45 +1,72 @@
 # =========================================================
-# ⚙️ GLOBAL TOOL SETTINGS - PRODUCTION MODE
+# ⚙️ GLOBAL TOOL SETTINGS - BALANCED PRODUCTION
 # =========================================================
 
 # --- Subdomain Enumeration ---
-AMASS_TIMEOUT = 10           # 10 minutes for thorough discovery
-AMASS_MAX_DNS_QUERIES = 200  # Higher limit for brute force
+AMASS_TIMEOUT = 20           # 20 minutes (more thorough)
+AMASS_MAX_DNS_QUERIES = 150  
 PUREDNS_RESOLVERS = "/tmp/resolvers.txt"
 SUBFINDER_TIMEOUT = 300       # 5 minutes
-FINDOMAIN_THREADS = 50        # High performance
-KNOCKPY_TIMEOUT = 30         # 10 minutes
-KNOCKPY_THREADS = 20          # High performance
-CRTSH_TIMEOUT = 30           # crt.sh can be slow but has great data
+FINDOMAIN_THREADS = 25        
+KNOCKPY_TIMEOUT = 60         
+KNOCKPY_THREADS = 10          
+CRTSH_TIMEOUT = 60           # 60 seconds
 
 # --- Passive Collection ---
-GAU_THREADS = 20              # Faster URL collection
+GAU_THREADS = 10              
 
 # --- HTTP Probing (httpx) ---
-HTTPX_THREADS = 100           # Probing is fast, can handle more threads
-HTTPX_TIMEOUT = 15            # Standard timeout
-HTTPX_RETRIES = 2             # Retry once for stability
+HTTPX_THREADS = 30            # Reduced for stability and avoiding IP bans
+HTTPX_TIMEOUT = 20            
+HTTPX_RETRIES = 3             
 
 # --- Crawling (Katana / Gospider) ---
-KATANA_THREADS = 20           # Higher concurrency
-KATANA_DEPTH = 5              # Deeper crawl
-GOSPIDER_DEPTH = 3            # Deeper crawl
-GOSPIDER_THREADS = 40         # High performance
+KATANA_THREADS = 5           
+KATANA_DEPTH = 2              
+GOSPIDER_DEPTH = 2            
+GOSPIDER_THREADS = 10         
+HAKRAWLER_DEPTH = 2
+HAKRAWLER_THREADS = 5
 
 # --- JavaScript Analysis ---
-JSLUICE_THREADS = 40          # High performance parsing
-XNLINKFINDER_TIMEOUT = 200   # 20 minutes for very deep scans
-XNLINKFINDER_DEPTH = 3        # Standard depth
+JSLUICE_THREADS = 15          
+XNLINKFINDER_TIMEOUT = 300   # 2 minutes
+XNLINKFINDER_DEPTH = 2        
+GETJS_THREADS = 10
+SUBJS_THREADS = 10
+DEEP_JS_SCAN = True           # Set to True for exhaustive regex scanning
 
 # --- Screenshots ---
-GOWITNESS_THREADS = 10        # Browser instances are heavy, keep moderate
+GOWITNESS_THREADS = 4         
 
 # --- Vulnerability Scanning (Nuclei) ---
-NUCLEI_TIMEOUT = 30         # 1 hour - MUST be high for full scans
-NUCLEI_CONCURRENCY = 50       # High performance
-NUCLEI_RATE_LIMIT = 150       # Adjust if getting blocked
-NUCLEI_RETRIES = 1            # Standard retries
+NUCLEI_TIMEOUT = 3500        # 30 minutes for a balanced scan
+NUCLEI_CONCURRENCY = 12       # Reduced to prevent system overload
+NUCLEI_RATE_LIMIT = 60        
+NUCLEI_RETRIES = 10            
 
 # --- Parameter Discovery ---
-ARJUN_THREADS = 20            # Faster discovery
-X8_THREADS = 20               # Faster discovery
+ARJUN_THREADS = 5            
+X8_THREADS = 5               
+PARAMSPIDER_TIMEOUT = 300     # 5 minutes (increased for larger domains)
+
+# --- Global Exclusions (Garbage Filtering) ---
+# These are strictly ignored across the entire pipeline
+EXCLUDED_EXTENSIONS = [
+    ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", # Images
+    ".mp3", ".mp4", ".wav", ".avi", ".mov", ".flv",           # Media
+    ".woff", ".woff2", ".ttf", ".eot", ".otf",                # Fonts
+    ".css", ".less", ".scss"                                  # Styles
+]
+
+# --- High Value Extensions (Discovery Only) ---
+# We want to FIND these, but NOT necessarily download/analyze them automatically
+HIGH_VALUE_EXTENSIONS = [
+    ".zip", ".tar", ".gz", ".7z", ".rar", ".iso",             # Archives
+    ".sql", ".db", ".sqlite", ".bak", ".old", ".save",        # Database/Backups
+    ".env", ".conf", ".config", ".ini", ".json", ".yaml",     # Configs
+    ".exe", ".bin", ".dmg", ".apk", ".sh", ".py"              # Binaries/Scripts
+]
+
+
+
