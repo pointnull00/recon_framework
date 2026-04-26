@@ -6,8 +6,11 @@ from datetime import datetime
 # ----------------------------
 # 📁 CREATE DIRECTORY STRUCTURE
 # ----------------------------
-def create_output_structure(domain):
-    base = f"output/{domain}"
+def create_output_structure(domain, base_path=None):
+    if base_path:
+        base = f"{base_path}/{domain}"
+    else:
+        base = f"output/{domain}"
 
     paths = {
         "base": base,
@@ -30,8 +33,11 @@ def create_output_structure(domain):
 # ----------------------------
 def save_txt(path, data):
     with open(path, "w") as f:
-        for line in data:
-            f.write(str(line).strip() + "\n")
+        if not data:
+            f.write("# No results found for this tool/phase.\n")
+        else:
+            for line in data:
+                f.write(str(line).strip() + "\n")
 
 
 # ----------------------------
@@ -60,8 +66,19 @@ def generate_summary(domain, paths, stats):
         f.write(f"🔹 Alive HTTP Hosts:    {stats.get('alive', 0)}\n")
         f.write(f"🔹 JS Files Discovered: {stats.get('js_files', 0)}\n")
         f.write(f"🔹 Unique Endpoints:    {stats.get('endpoints', 0)}\n")
+        f.write(f"🔹 Secrets Found:       {stats.get('secrets', 0)}\n")
         f.write(f"🔹 Parameters Found:    {stats.get('params', 0)}\n")
         f.write(f"🔹 Nuclei Findings:     {stats.get('nuclei', 0)}\n\n")
+
+        safety = stats.get("safety", {})
+        if safety:
+            f.write("🛡️ SAFETY & RISK PROFILE\n")
+            f.write("-" * 30 + "\n")
+            f.write(f"Recommendation: {safety.get('recommendation', 'UNKNOWN').upper()}\n")
+            f.write(f"WAF Presence:   {safety.get('waf_ratio', 0)*100:.0f}%\n")
+            if safety.get("wafs"):
+                f.write(f"Detected WAFs:  {', '.join(safety.get('wafs'))}\n")
+            f.write("\n")
 
         if stats.get("nuclei", 0) > 0:
             f.write("🔥 VULNERABILITIES FOUND (NUCLEI)\n")
@@ -94,6 +111,23 @@ def generate_summary(domain, paths, stats):
 # ----------------------------
 def unique_list(data):
     return sorted(set(data))
+
+
+def clean_data(data):
+    """
+    Remove empty lines, strip whitespace, and normalize data.
+    """
+    if not data:
+        return []
+        
+    cleaned = []
+    for item in data:
+        if item:
+            item = str(item).strip()
+            if item:
+                cleaned.append(item)
+                
+    return sorted(list(set(cleaned)))
 
 
 # ----------------------------

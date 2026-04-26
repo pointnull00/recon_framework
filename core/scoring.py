@@ -1,5 +1,6 @@
 import re
 from urllib.parse import urlparse
+from config.settings import HIGH_VALUE_EXTENSIONS
 
 # =========================================================
 # 🎯 HIGH VALUE KEYWORDS (EXTENDED)
@@ -188,6 +189,9 @@ def content_score(title):
 # =========================================================
 # ⚠️ PENALTY SCORE
 # =========================================================
+    return score
+
+
 def penalty_score(url):
     score = 0
 
@@ -212,6 +216,21 @@ def penalty_score(url):
     # Penalize CDN subdomains, but NOT the letters "cdn" inside a path
     if "://cdn." in url or ".cdn." in url:
         score += 5
+
+    return score
+
+
+# =========================================================
+# 📄 EXTENSION SCORE
+# =========================================================
+def extension_score(url):
+    score = 0
+    url_lower = url.lower()
+
+    for ext in HIGH_VALUE_EXTENSIONS:
+        if url_lower.endswith(ext) or f"{ext}?" in url_lower:
+            score += 10  # Massive bonus for discovery
+            break
 
     return score
 
@@ -251,6 +270,9 @@ def score_target(target):
     # 🔥 API bonus (important)
     if "/api" in url:
         score += 4
+
+    # 💎 High Value Extension bonus
+    score += extension_score(url)
 
     # ❌ penalties
     score -= penalty_score(url)

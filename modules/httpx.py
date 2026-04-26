@@ -1,18 +1,20 @@
 import subprocess
 import json
-from core.output import save_json, save_txt, debug_log
+from core.output import save_txt, save_json, debug_log
 from core.scoring import score_http_target
-from config.settings import HTTPX_THREADS, HTTPX_TIMEOUT, HTTPX_RETRIES
-
+from config.settings import HTTPX_RETRIES, HTTPX_THREADS
+from core.utils import get_tool_timeout
 
 # =========================================================
 # ⚙️ RUN HTTPX
 # =========================================================
-def run_httpx(subdomains, paths, debug=False):
+def run_httpx(subdomains, paths, debug=False, suffix="", base_latency=5):
     print("\n[+] Running httpx (deep probe + scoring)")
+    
+    timeout = get_tool_timeout(base_latency, "medium")
 
-    input_file = f"{paths['httpx']}/input.txt"
-    output_file = f"{paths['httpx']}/raw.json"
+    input_file = f"{paths['httpx']}/input{suffix}.txt"
+    output_file = f"{paths['httpx']}/raw{suffix}.json"
 
     # save input
     save_txt(input_file, subdomains)
@@ -25,7 +27,7 @@ def run_httpx(subdomains, paths, debug=False):
         -status-code \
         -content-length \
         -follow-redirects \
-        -timeout {HTTPX_TIMEOUT * 10} \
+        -timeout {timeout} \
         -retries {HTTPX_RETRIES} \
         -threads {HTTPX_THREADS} \
         -o {output_file}
@@ -37,13 +39,13 @@ def run_httpx(subdomains, paths, debug=False):
         debug_log(f"[httpx error] {e}")
         return []
 
-    return parse_httpx(output_file, paths, debug)
+    return parse_httpx(output_file, paths, debug, suffix)
 
 
 # =========================================================
 # 📊 PARSE + SCORE
 # =========================================================
-def parse_httpx(file_path, paths, debug=False):
+def parse_httpx(file_path, paths, debug=False, suffix=""):
     results = []
 
     try:
@@ -74,21 +76,33 @@ def parse_httpx(file_path, paths, debug=False):
     # ----------------------------
     # SAVE CLEAN OUTPUT
     # ----------------------------
-    save_json(f"{paths['httpx']}/results.json", results)
+    save_json(f"{paths['httpx']}/results{suffix}.json", results)
 
     # ----------------------------
     # SORT BY SCORE
     # ----------------------------
     ranked = sorted(results, key=lambda x: x["score"], reverse=True)
 
-    save_json(f"{paths['httpx']}/ranked.json", ranked)
+    save_json(f"{paths['httpx']}/ranked{suffix}.json", ranked)
 
     # ----------------------------
     # EXTRACT URLS
     # ----------------------------
     alive_urls = [r["url"] for r in ranked if r.get("url")]
 
-    save_txt(f"{paths['httpx']}/alive.txt", alive_urls)
+    save_txt(f"{paths['httpx']}/alive{suffix}.txt", alive_urls)
+
+    # 📝 SAVE HUMAN-READABLE ALIVE REPORT
+    with open(f"{paths['httpx']}/alive_report{suffix}.txt", "w") as f:
+        f.write(f"🌐 HTTP ALIVE REPORT\n")
+        f.write("=" * 60 + "\n\n")
+        for r in ranked:
+            f.write(f"URL:    {r['url']}\n")
+            f.write(f"SCORE:  {r['score']}\n")
+            f.write(f"STATUS: {r['status_code']}\n")
+            f.write(f"TITLE:  {r.get('title', 'N/A')}\n")
+            f.write(f"TECH:   {', '.join(r.get('tech', []))}\n")
+            f.write("-" * 40 + "\n")
 
     print(f"[+] httpx: {len(results)} alive HTTP targets")
 

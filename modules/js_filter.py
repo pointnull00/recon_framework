@@ -1,6 +1,7 @@
 import re
-from core.output import save_txt, save_json
+from core.output import save_txt, save_json, unique_list
 from core.scoring import keyword_score
+from config.settings import EXCLUDED_EXTENSIONS
 
 
 # =========================================================
@@ -22,22 +23,37 @@ BAD_JS_PATTERNS = [
 
 
 # =========================================================
-# ❌ BAD ENDPOINT PATTERNS
-# =========================================================
-BAD_ENDPOINTS = [
-    ".png", ".jpg", ".jpeg", ".svg", ".css",
-    ".woff", ".ttf", ".ico"
-]
 
 
 # =========================================================
 # 🛡️ RISK CATEGORIES
 # =========================================================
 RISK_KEYWORDS = {
-    "HIGH": [".env", "config", "setup", "admin", "debug", "sql", "password", "secret", "private", "internal"],
-    "MEDIUM": ["api", "v1", "v2", "graphql", "auth", "login", "user", "upload", "download"],
-    "LOW": ["static", "assets", "img", "css", "js", "fonts"]
+    "HIGH": [
+        ".env", "config", "setup", "admin", "debug", "sql", "password", "secret", "private", 
+        "internal", "vpn", "root", "dev", "staging", "test", "local", "backup", "dump", 
+        "schema", "database", "key", "token", "credential", "login", "auth", "session", 
+        "cookie", "jwt", "apikey", "access_key", "secret_key", "id_rsa", "ssh", "passwd", "shadow"
+    ],
+    "MEDIUM": [
+        "api", "v1", "v2", "v3", "v4", "graphql", "rest", "wp-json", "user", "upload", 
+        "download", "manage", "account", "profile", "billing", "payment", "subscribe", 
+        "webhook", "callback", "client", "service", "app", "mobile", "ios", "android",
+        "search", "filter", "query", "order", "cart", "checkout", "shipping"
+    ],
+    "LOW": [
+        "static", "assets", "img", "css", "js", "fonts", "image", "vendor", "lib", 
+        "node_modules", "jquery", "bootstrap", "react", "vue", "angular", "ext", 
+        "public", "common", "main", "bundle", "style", "theme"
+    ]
 }
+
+HIGH_INTEREST_KEYWORDS = [
+    "upload", "delete", "admin", "v1", "v2", "v3", "debug", "test", "staging", "internal", 
+    "dev", "config", "setup", "backup", "sql", "db", "api", "graphql", "rest", "auth", 
+    "login", "register", "signup", "password", "reset", "forgot", "token", "key", 
+    "secret", "private", "vpn", "root", "shadow", "passwd", "ssh", "id_rsa"
+]
 
 
 # =========================================================
@@ -73,16 +89,14 @@ def filter_endpoints(endpoints, domain):
         ep_lower = ep.lower()
 
         # remove garbage
-        if any(bad in ep_lower for bad in BAD_ENDPOINTS):
+        if any(bad in ep_lower for bad in EXCLUDED_EXTENSIONS):
             continue
 
-        # keep only in-scope
-        if domain not in ep and not ep.startswith("/"):
-            continue
+        # keep in-scope: full URLs containing domain OR absolute paths
+        if domain in ep_lower or ep.startswith("/"):
+            clean.append(ep)
 
-        clean.append(ep)
-
-    return list(set(clean))
+    return unique_list(clean)
 
 
 # =========================================================
@@ -132,10 +146,35 @@ def run_js_filter(domain, js_files, endpoints, paths):
     
     save_json(f"{paths['js']}/risk_analysis.json", risk_analysis)
 
-    print(f"[+] Clean JS: {len(clean_js)}")
-    print(f"[+] High-value JS: {len(high_js)}")
-    print(f"[+] Clean endpoints: {len(clean_endpoints)}")
-    print(f"    🔥 High Risk:   {len(risk_analysis['HIGH'])}")
-    print(f"    ⚡ Medium Risk: {len(risk_analysis['MEDIUM'])}")
+    # 4. Intelligence Tagging (High Interest)
+    high_interest = []
+    for ep in clean_endpoints:
+        if any(k in ep.lower() for k in HIGH_INTEREST_KEYWORDS):
+            high_interest.append(ep)
+    save_txt(f"{paths['js']}/endpoints_high_interest.txt", high_interest)
+
+    # =========================================================
+    # 📊 READABLE RISK SUMMARY
+    # =========================================================
+    print("-" * 50)
+    print(f"🛡️ JS RISK ANALYSIS: {domain}")
+    print("-" * 50)
+    print(f"🧹 Clean JS Files:     {len(clean_js)}")
+    print(f"⭐ High-Value JS:      {len(high_js)}")
+    print(f"🔗 Total Endpoints:    {len(clean_endpoints)}")
+    print("-" * 50)
+    print(f"🔴 HIGH RISK:          {len(risk_analysis['HIGH'])}")
+    print(f"🟡 MEDIUM RISK:        {len(risk_analysis['MEDIUM'])}")
+    print(f"🟢 LOW RISK:           {len(risk_analysis['LOW'])}")
+    print("-" * 50)
+
+    if risk_analysis["HIGH"]:
+        print("\n🚨 CRITICAL ENDPOINTS (HIGH RISK):")
+        for ep in risk_analysis["HIGH"][:15]: # Show top 15
+            print(f"   [!] {ep}")
+        if len(risk_analysis["HIGH"]) > 15:
+            print(f"   ... and {len(risk_analysis['HIGH']) - 15} more high-risk items")
+
+    print("-" * 50 + "\n")
 
     return clean_js, high_js, clean_endpoints, risk_analysis["HIGH"]
