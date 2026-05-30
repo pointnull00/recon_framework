@@ -2,17 +2,16 @@ import subprocess
 import os
 from core.output import debug_log
 from config.settings import GOWITNESS_THREADS
+from config.tools import GOWITNESS
 
 
 # =========================================================
 # 📸 SCREENSHOT MODULE (gowitness)
 # =========================================================
 def run_screenshots(targets, paths, debug=False):
-    print("\n[+] Taking Screenshots (gowitness)\n")
-
     if not targets:
-        print("[!] No targets for screenshots")
         return
+    print("\n[+] Taking Screenshots (gowitness)\n")
 
     output_dir = f"{paths['base']}/screenshots"
     os.makedirs(output_dir, exist_ok=True)
@@ -25,27 +24,41 @@ def run_screenshots(targets, paths, debug=False):
             f.write(t + "\n")
 
     try:
+        json_file = f"{output_dir}/gowitness.jsonl"
+        zip_file = f"{paths['base']}/screenshots_report.zip"
+
         cmd = [
-            "gowitness",
+            GOWITNESS,
             "scan", "file",
             "-f", targets_file,
             "-s", output_dir,
             "--threads", str(GOWITNESS_THREADS),
-            "--write-jsonl"
+            "--write-jsonl",
+            "--write-jsonl-file", json_file
         ]
 
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True
-        )
+        # Use run_command with a calculated timeout
+        from core.runner import run_command
+        timeout = 600 + (len(targets) * 5)  # 10 minutes base + 5 seconds per target
+        
+        stdout_lines = run_command(cmd, timeout=timeout)
 
         if debug:
-            debug_log("gowitness stdout", result.stdout)
-            debug_log("gowitness stderr", result.stderr)
+            debug_log("gowitness scan stdout", "\n".join(stdout_lines))
+
+        # Generate HTML report zip
+        report_cmd = [
+            GOWITNESS,
+            "report", "generate",
+            "--json-file", json_file,
+            "--screenshot-path", output_dir,
+            "--zip-name", zip_file
+        ]
+        
+        run_command(report_cmd, timeout=300)
 
         print(f"[+] Screenshots saved in: {output_dir}")
-        print(f"[+] Open report.html for visual view\n")
+        print(f"[+] HTML Report generated at: {zip_file}\n")
 
     except Exception as e:
         print(f"[!] Screenshot error: {e}")

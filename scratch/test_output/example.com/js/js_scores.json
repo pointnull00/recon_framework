@@ -1,0 +1,8 @@
+[
+    {
+        "url": "https://example.com/dummy.js",
+        "score": 2,
+        "endpoints": 1,
+        "secrets": 0
+    }
+]

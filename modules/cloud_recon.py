@@ -41,11 +41,13 @@ def run_cloud_recon(domain, paths, base_latency=5):
     suffixes = [
         "", "backup", "dev", "staging", "test", "prod", 
         "public", "static", "assets", "data", "files",
-        "archive", "internal", "web", "docs"
+        "archive", "internal", "web", "docs", "apps",
+        "api", "logs", "db", "sql", "storage", "cloud",
+        "private", "secure", "content", "resources"
     ]
     
     # Common separators
-    separators = ["", "-", "_"]
+    separators = ["", "-", "_", "."]
     
     results = []
     
@@ -78,10 +80,12 @@ def run_cloud_recon(domain, paths, base_latency=5):
                 print(f"    ⭐ {res}")
                 results.append(res)
 
+    # Always save output file (even if empty)
+    save_txt(f"{paths['base']}/cloud_assets.txt", results)
+
     if results:
-        save_txt(f"{paths['base']}/cloud_assets.txt", results)
         print(f"[+] Cloud Recon complete. Found {len(results)} assets.")
     else:
         print("[-] No cloud assets found.")
-        
+
     return results

@@ -1,0 +1,13 @@
+🎯 PARAMETER DISCOVERY REPORT: example.com
+============================================================
+
+📦 Total Unique Parameters Found: 5
+------------------------------------------------------------
+admin, admin_id, debug, id, user_id
+
+🔥 TOP SCORED ENDPOINTS (WITH PARAMS)
+============================================================
+Endpoint: https://example.com/api/v1/users?id=1
+Params:   id
+Score:    6
+------------------------------

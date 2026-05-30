@@ -1,0 +1,8 @@
+[
+    {
+        "url": "https://hackerone.com/dummy.js",
+        "score": 40,
+        "endpoints": 0,
+        "secrets": 8
+    }
+]

@@ -1,0 +1,3 @@
+--- JS FILES RANKED BY INTELLIGENCE SCORE ---
+
+[Score:   2] https://example.com/dummy.js (Endpoints: 1, Secrets: 0)

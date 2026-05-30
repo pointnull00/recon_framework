@@ -8,9 +8,9 @@ from datetime import datetime
 # ----------------------------
 def create_output_structure(domain, base_path=None):
     if base_path:
-        base = f"{base_path}/{domain}"
+        base = os.path.abspath(f"{base_path}/{domain}")
     else:
-        base = f"output/{domain}"
+        base = os.path.abspath(f"output/{domain}")
 
     paths = {
         "base": base,
@@ -19,7 +19,8 @@ def create_output_structure(domain, base_path=None):
         "js": f"{base}/js",
         "params": f"{base}/params",
         "fuzzing": f"{base}/fuzzing",
-        "endpoints": f"{base}/endpoints"
+        "endpoints": f"{base}/endpoints",
+        "ports": f"{base}/ports"
     }
 
     for path in paths.values():
@@ -63,11 +64,13 @@ def generate_summary(domain, paths, stats):
         f.write("📊 QUANTITATIVE RESULTS\n")
         f.write("-" * 30 + "\n")
         f.write(f"🔹 Unique Subdomains:    {stats.get('subdomains', 0)}\n")
+        f.write(f"🔹 Open Ports Found:     {stats.get('ports', 0)}\n")
         f.write(f"🔹 Alive HTTP Hosts:    {stats.get('alive', 0)}\n")
         f.write(f"🔹 JS Files Discovered: {stats.get('js_files', 0)}\n")
         f.write(f"🔹 Unique Endpoints:    {stats.get('endpoints', 0)}\n")
         f.write(f"🔹 Secrets Found:       {stats.get('secrets', 0)}\n")
         f.write(f"🔹 Parameters Found:    {stats.get('params', 0)}\n")
+        f.write(f"🔹 Cloud Assets:        {stats.get('cloud_assets', 0)}\n")
         f.write(f"🔹 Nuclei Findings:     {stats.get('nuclei', 0)}\n\n")
 
         safety = stats.get("safety", {})
@@ -136,7 +139,7 @@ def clean_data(data):
 def filter_scope(urls, domain):
     return [u for u in urls if domain in u]
 
-DEBUG_MODE = True  # you can toggle this later
+from config.settings import DEBUG_MODE
 
 
 def debug_log(message, path=None):

@@ -3,14 +3,19 @@
 # =========================================================
 
 # --- Subdomain Enumeration ---
-AMASS_TIMEOUT = 20           # 20 minutes (more thorough)
+AMASS_TIMEOUT = 30           # 20 minutes (more thorough)
 AMASS_MAX_DNS_QUERIES = 150  
 PUREDNS_RESOLVERS = "/tmp/resolvers.txt"
+PUREDNS_RATE_LIMIT = 200     # Limit to prevent home router NAT exhaustion/DoS
 SUBFINDER_TIMEOUT = 300       # 5 minutes
 FINDOMAIN_THREADS = 25        
-KNOCKPY_TIMEOUT = 60         
+KNOCKPY_TIMEOUT = 120        
 KNOCKPY_THREADS = 10          
-CRTSH_TIMEOUT = 60           # 60 seconds
+CRTSH_TIMEOUT = 80           # 60 seconds
+
+# --- General ---
+DEBUG_MODE = False           # Set to True for verbose terminal output
+
 
 # --- Passive Collection ---
 GAU_THREADS = 10              
@@ -20,18 +25,23 @@ HTTPX_THREADS = 30            # Reduced for stability and avoiding IP bans
 HTTPX_TIMEOUT = 20            
 HTTPX_RETRIES = 3             
 
+# --- Port Scanning (Naabu) ---
+NAABU_PORTS = "top-100"       # Can be "top-100", "top-1000", or "80,443,8080"
+NAABU_THREADS = 50           
+NAABU_RATE_LIMIT = 1000       
+
 # --- Crawling (Katana / Gospider) ---
 KATANA_THREADS = 5           
-KATANA_DEPTH = 2              
-GOSPIDER_DEPTH = 2            
+KATANA_DEPTH = 6              
+GOSPIDER_DEPTH = 6           
 GOSPIDER_THREADS = 10         
-HAKRAWLER_DEPTH = 2
+HAKRAWLER_DEPTH = 6
 HAKRAWLER_THREADS = 5
 
 # --- JavaScript Analysis ---
 JSLUICE_THREADS = 15          
 XNLINKFINDER_TIMEOUT = 300   # 2 minutes
-XNLINKFINDER_DEPTH = 2        
+XNLINKFINDER_DEPTH = 6        
 GETJS_THREADS = 10
 SUBJS_THREADS = 10
 DEEP_JS_SCAN = True           # Set to True for exhaustive regex scanning

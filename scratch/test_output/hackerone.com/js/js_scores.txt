@@ -1,0 +1,3 @@
+--- JS FILES RANKED BY INTELLIGENCE SCORE ---
+
+[Score:  40] https://hackerone.com/dummy.js (Endpoints: 0, Secrets: 8)

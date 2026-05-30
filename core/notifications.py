@@ -54,6 +54,7 @@ def notify_scan_complete(domain, stats):
         f"🔹 Subdomains: `{stats.get('subdomains', 0)}`\n"
         f"🔹 Alive: `{stats.get('alive', 0)}`\n"
         f"🔹 Nuclei Findings: `{stats.get('nuclei', 0)}`\n"
-        f"🔹 Secrets: `{stats.get('secrets', 0)}`"
+        f"🔹 Secrets: `{stats.get('secrets', 0)}`\n"
+        f"🔹 Cloud Assets: `{stats.get('cloud_assets', 0)}`"
     )
     return send_notification(msg)

@@ -1,6 +1,6 @@
 import subprocess
 import re
-import json
+from config.tools import WAFW00F
 
 # =========================================================
 # 🛡️ WAF DETECTOR MODULE (SMART SAFETY)
@@ -15,18 +15,19 @@ def detect_waf(url):
     
     try:
         # Run wafw00f and capture output
-        cmd = f"wafw00f {url}"
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=60)
+        from core.runner import run_command
+        cmd = [WAFW00F, url]
+        res_lines = run_command(cmd, timeout=60)
+        output = "\n".join(res_lines)
         
         # Look for "is behind" in the output
-        # Example: [+] The site https://google.com is behind Google Cloud WAF
-        match = re.search(r"is behind (.*)", result.stdout)
+        match = re.search(r"is behind (.*)", output)
         if match:
             waf_name = match.group(1).strip()
             print(f"[!] WAF Detected: {waf_name}")
             return waf_name
         
-        if "No WAF detected" in result.stdout:
+        if "No WAF detected" in output:
             return None
             
         return None

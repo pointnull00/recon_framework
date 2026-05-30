@@ -2,16 +2,18 @@ import subprocess
 import json
 from core.output import save_txt, save_json, debug_log
 from core.scoring import score_http_target
-from config.settings import HTTPX_RETRIES, HTTPX_THREADS
+from config.settings import HTTPX_RETRIES, HTTPX_THREADS, HTTPX_TIMEOUT
 from core.utils import get_tool_timeout
+from config.tools import HTTPX
+from core.runner import run_command
 
 # =========================================================
 # ⚙️ RUN HTTPX
 # =========================================================
-def run_httpx(subdomains, paths, debug=False, suffix="", base_latency=5):
+def run_httpx(subdomains, paths, debug=False, suffix="", base_latency=5, bypass_waf=False):
     print("\n[+] Running httpx (deep probe + scoring)")
-    
-    timeout = get_tool_timeout(base_latency, "medium")
+
+    per_host_timeout = get_tool_timeout(base_latency, "medium")
 
     input_file = f"{paths['httpx']}/input{suffix}.txt"
     output_file = f"{paths['httpx']}/raw{suffix}.json"
@@ -19,24 +21,41 @@ def run_httpx(subdomains, paths, debug=False, suffix="", base_latency=5):
     # save input
     save_txt(input_file, subdomains)
 
-    cmd = f"""/home/akram/go/bin/httpx -l {input_file} \
-        -json \
-        -silent \
-        -title \
-        -tech-detect \
-        -status-code \
-        -content-length \
-        -follow-redirects \
-        -timeout {timeout} \
-        -retries {HTTPX_RETRIES} \
-        -threads {HTTPX_THREADS} \
-        -o {output_file}
-    """
+    # Wall-clock budget: each host gets `per_host_timeout` seconds but httpx
+    # runs them in parallel with HTTPX_THREADS threads.
+    # We must account for retries and HTTP/HTTPS dual-probing which multiplies per-host time.
+    host_count   = max(1, len(subdomains))
+    parallel_est = max(1, host_count / HTTPX_THREADS)
+    
+    # max time per host in httpx = timeout * (retries + 1) * 2 (http/https)
+    max_httpx_time_per_host = HTTPX_TIMEOUT * (HTTPX_RETRIES + 1) * 2
+    
+    wall_timeout = int(parallel_est * max(per_host_timeout, max_httpx_time_per_host) + 300)
+
+    cmd = [
+        HTTPX,
+        "-l", input_file,
+        "-json",
+        "-silent",
+        "-title",
+        "-tech-detect",
+        "-status-code",
+        "-content-length",
+        "-follow-redirects",
+        "-timeout", str(HTTPX_TIMEOUT),
+        "-retries", str(HTTPX_RETRIES),
+        "-threads", str(HTTPX_THREADS),
+        "-o", output_file,
+    ]
+
+    if bypass_waf:
+        cmd.extend(["-H", "X-Forwarded-For: 127.0.0.1", "-H", "X-Originating-IP: 127.0.0.1"])
 
     try:
-        subprocess.run(cmd, shell=True)
+        debug_file = f"{paths['httpx']}/debug.txt"
+        run_command(cmd, timeout=wall_timeout, debug_path=debug_file, cwd=paths['httpx'])
     except Exception as e:
-        debug_log(f"[httpx error] {e}")
+        debug_log(f"[httpx error] {type(e).__name__}: {e}", debug_file)
         return []
 
     return parse_httpx(output_file, paths, debug, suffix)
@@ -114,10 +133,3 @@ def parse_httpx(file_path, paths, debug=False, suffix=""):
         print(f"{r['score']} → {r['url']}")
 
     return ranked
-
-
-# =========================================================
-# 🎯 GET TOP TARGETS FOR NEXT STAGE
-# =========================================================
-def get_top_targets(ranked, limit=10):
-    return [r["url"] for r in ranked[:limit]]

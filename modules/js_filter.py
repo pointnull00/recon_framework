@@ -25,6 +25,8 @@ BAD_JS_PATTERNS = [
 # =========================================================
 
 
+from config.keywords import KEYWORDS
+
 # =========================================================
 # 🛡️ RISK CATEGORIES
 # =========================================================
@@ -33,7 +35,9 @@ RISK_KEYWORDS = {
         ".env", "config", "setup", "admin", "debug", "sql", "password", "secret", "private", 
         "internal", "vpn", "root", "dev", "staging", "test", "local", "backup", "dump", 
         "schema", "database", "key", "token", "credential", "login", "auth", "session", 
-        "cookie", "jwt", "apikey", "access_key", "secret_key", "id_rsa", "ssh", "passwd", "shadow"
+        "cookie", "jwt", "apikey", "access_key", "secret_key", "id_rsa", "ssh", "passwd", "shadow",
+        ".bak", ".db", ".log", ".yaml", ".yml", ".tar.gz", ".zip", ".tgz", ".pem", ".p12", ".pfx", 
+        ".sqlite", ".sqlite3", ".sh", ".bash_history", ".conf"
     ],
     "MEDIUM": [
         "api", "v1", "v2", "v3", "v4", "graphql", "rest", "wp-json", "user", "upload", 
@@ -47,13 +51,6 @@ RISK_KEYWORDS = {
         "public", "common", "main", "bundle", "style", "theme"
     ]
 }
-
-HIGH_INTEREST_KEYWORDS = [
-    "upload", "delete", "admin", "v1", "v2", "v3", "debug", "test", "staging", "internal", 
-    "dev", "config", "setup", "backup", "sql", "db", "api", "graphql", "rest", "auth", 
-    "login", "register", "signup", "password", "reset", "forgot", "token", "key", 
-    "secret", "private", "vpn", "root", "shadow", "passwd", "ssh", "id_rsa"
-]
 
 
 # =========================================================
@@ -80,10 +77,61 @@ def filter_js_files(js_files):
 
 
 # =========================================================
+# =========================================================
+# 🔗 RECONSTRUCT CORRUPTED URLS
+# =========================================================
+def reconstruct_corrupted_url(url, domain):
+    if not url:
+        return url
+    url_lower = url.lower()
+    
+    if "xn_params.txt" in url_lower:
+        idx = url_lower.find("xn_params.txt")
+        rel_path = url[idx + len("xn_params.txt"):]
+        if not rel_path.startswith("/"):
+            rel_path = "/" + rel_path
+        return f"https://{domain}{rel_path}"
+        
+    elif url_lower.startswith("http:///home/") or url_lower.startswith(":////home/"):
+        if domain in url_lower:
+            idx = url_lower.find(domain)
+            rel_path = url[idx + len(domain):]
+            if not rel_path.startswith("/"):
+                rel_path = "/" + rel_path
+            return f"https://{domain}{rel_path}"
+            
+    return url
+
+
+# 🔗 NORMALIZE AND CLEAN ENDPOINT
+# =========================================================
+def normalize_and_clean_endpoint(ep):
+    if not ep:
+        return ep
+    
+    # Normalize directory dot segments (replace /./ with /)
+    while "/./" in ep:
+        ep = ep.replace("/./", "/")
+        
+    # Normalize double slashes in paths after the protocol
+    if ep.startswith("https://"):
+        ep = "https://" + ep[8:].replace("//", "/")
+    elif ep.startswith("http://"):
+        ep = "http://" + ep[7:].replace("//", "/")
+        
+    return ep
+
+
 # 🔗 FILTER ENDPOINTS
 # =========================================================
 def filter_endpoints(endpoints, domain):
     clean = []
+
+    # Common local Linux system directory prefixes to reject
+    local_prefixes = ["/home/", "/tmp/", "/var/", "/etc/", "/opt/", "/usr/", "/bin/", "/lib/", "/sys/", "/proc/", "/dev/", "/root/"]
+
+    # Junk variable extraction artifacts to discard
+    junk_substrings = ["/undefined", "undefined.js", "/null/", "/null", "null.js"]
 
     for ep in endpoints:
         ep_lower = ep.lower()
@@ -92,8 +140,26 @@ def filter_endpoints(endpoints, domain):
         if any(bad in ep_lower for bad in EXCLUDED_EXTENSIONS):
             continue
 
+        # Exclude JS variable extraction artifacts (null, undefined)
+        if any(junk in ep_lower for junk in junk_substrings):
+            continue
+
+        # If it is a poisoned URL containing local paths, let's RECONSTRUCT it!
+        if "xn_params.txt" in ep_lower or ":////home/" in ep_lower or ":///home/" in ep_lower:
+            ep = reconstruct_corrupted_url(ep, domain)
+            
+        # Apply normalization to clean dot segments and double slashes
+        ep = normalize_and_clean_endpoint(ep)
+        ep_lower = ep.lower()
+
         # keep in-scope: full URLs containing domain OR absolute paths
         if domain in ep_lower or ep.startswith("/"):
+            # Exclude local filesystem absolute paths
+            if ep.startswith("/") and any(ep_lower.startswith(pref) for pref in local_prefixes):
+                continue
+            # Additional defense check for local absolute paths hidden inside formatted URLs
+            if any(f"/{pref.strip('/')}/" in ep_lower for pref in local_prefixes):
+                continue
             clean.append(ep)
 
     return unique_list(clean)
@@ -137,10 +203,10 @@ def run_js_filter(domain, js_files, endpoints, paths):
     risk_analysis = categorize_risk(clean_endpoints)
 
     # SAVE
-    save_txt(f"{paths['js']}/js_clean.txt", clean_js)
+    save_txt(f"{paths['js']}/js_filtered.txt", clean_js)
     save_txt(f"{paths['js']}/js_high_value.txt", high_js)
 
-    save_txt(f"{paths['js']}/endpoints_clean.txt", clean_endpoints)
+    save_txt(f"{paths['js']}/endpoints_filtered.txt", clean_endpoints)
     save_txt(f"{paths['js']}/endpoints_high_risk.txt", risk_analysis["HIGH"])
     save_txt(f"{paths['js']}/endpoints_medium_risk.txt", risk_analysis["MEDIUM"])
     
@@ -149,7 +215,7 @@ def run_js_filter(domain, js_files, endpoints, paths):
     # 4. Intelligence Tagging (High Interest)
     high_interest = []
     for ep in clean_endpoints:
-        if any(k in ep.lower() for k in HIGH_INTEREST_KEYWORDS):
+        if any(k in ep.lower() for k in KEYWORDS):
             high_interest.append(ep)
     save_txt(f"{paths['js']}/endpoints_high_interest.txt", high_interest)
 

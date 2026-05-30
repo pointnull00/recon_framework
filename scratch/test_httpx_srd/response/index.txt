@@ -1,0 +1,1 @@
+/home/akram/Documents/recon_framework/scratch/test_httpx_srd/response/example.com/cea8d4cbc5e3b39fcbcf053e0e0244fe14c835ae.txt https://example.com (200 OK)

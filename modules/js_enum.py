@@ -1,4 +1,3 @@
-import subprocess
 import re
 import json
 import tempfile
@@ -10,21 +9,66 @@ from core.scoring import score_js
 from config.settings import (
     KATANA_THREADS, 
     KATANA_DEPTH, 
-    GOSPIDER_DEPTH, 
     JSLUICE_THREADS,
     HTTPX_THREADS,
-    HTTPX_TIMEOUT,
-    GAU_THREADS,
     XNLINKFINDER_TIMEOUT,
     XNLINKFINDER_DEPTH,
-    GETJS_THREADS,
-    SUBJS_THREADS,
     DEEP_JS_SCAN,
     EXCLUDED_EXTENSIONS,
     HIGH_VALUE_EXTENSIONS
 )
+from config.tools import (
+    GETJS, SUBJS, KATANA, 
+    JSLUICE, XNLINKFINDER, HTTPX, ANEW
+)
+from core.runner import run_command, run_command_shell
+from urllib.parse import urlparse
 
 # =========================================================
+# 🗺️ URL MAPPING LOGIC
+# =========================================================
+def load_js_url_mapping(download_path):
+    mapping = {}
+    # httpx -srd creates a 'response' directory containing an index.txt
+    index_file = os.path.join(download_path, "response", "index.txt")
+    if os.path.exists(index_file):
+        with open(index_file, "r") as f:
+            for line in f:
+                parts = line.strip().split(" ")
+                if len(parts) >= 2:
+                    local_path = parts[0]
+                    remote_url = parts[1]
+                    # Map the absolute path
+                    abs_local_path = os.path.abspath(local_path)
+                    mapping[abs_local_path] = remote_url
+                    # Map the basename as a fallback for relative matches
+                    basename = os.path.basename(local_path)
+                    mapping[basename] = remote_url
+    return mapping
+
+def get_remote_url(source_path, mapping):
+    """Safely retrieves the remote URL from mapping, avoiding local path fallbacks."""
+    if not source_path or source_path == "unknown":
+        return ""
+    
+    # Try absolute path first
+    abs_path = os.path.abspath(source_path)
+    if abs_path in mapping:
+        return mapping[abs_path]
+        
+    # Try basename next
+    base = os.path.basename(source_path)
+    if base in mapping:
+        return mapping[base]
+        
+    return ""
+
+def get_base_url(url):
+    try:
+        parsed = urlparse(url)
+        return f"{parsed.scheme}://{parsed.netloc}"
+    except:
+        return ""
 # 🛡️ DEEP REGEX PATTERNS (SECRETS)
 # =========================================================
 REGEX_PATTERNS = {
@@ -63,9 +107,9 @@ REGEX_PATTERNS = {
     "SendGrid API Key (Old)": r"SG\.[a-zA-Z0-9_-]{22,64}",
 
     # --- Payments & E-commerce ---
-    "Stripe API Key": r"sk_live_[0-9a-zA-Z]{24}",
-    "Stripe Restricted Key": r"rk_live_[0-9a-zA-Z]{24}",
-    "Stripe Publishable Key": r"pk_live_[0-9a-zA-Z]{24}",
+    "Stripe API Key": r"sk_live_[0-9a-zA-Z]{24}\b",
+    "Stripe Restricted Key": r"rk_live_[0-9a-zA-Z]{24}\b",
+    "Stripe Publishable Key": r"pk_live_[0-9a-zA-Z]{24}\b",
     "PayPal Braintree Access Token": r"access_token\$production\$[0-9a-z]{16}\$[0-9a-f]{32}",
     "Square Access Token": r"sq0atp-[0-9A-Za-z\-_]{22}",
     "Square OAuth Secret": r"sq0csp-[0-9A-Za-z\-_]{43}",
@@ -73,7 +117,7 @@ REGEX_PATTERNS = {
     "Razorpay API Secret": r"(?i)rzp_secret[\"']?\s*[:=]\s*[\"']([a-zA-Z0-9]{24})[\"']",
 
     # --- Database & Storage ---
-    "Database Connection String": r"(mongodb|postgres|mysql|redis|mssql):\/\/.*",
+    "Database Connection String": r"(mongodb|postgres|mysql|redis|mssql):\/\/[^\s\"']+",
     "MongoDB Connection String": r"mongodb(\+srv)?:\/\/[a-zA-Z0-9._%+-]+:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/?[a-zA-Z0-9._%+-]*",
     "Redis Connection String": r"redis:\/\/[a-zA-Z0-9._%+-]+:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}:[0-9]{1,5}",
     "Amazon S3 Bucket": r"https?:\/\/([a-z0-9\.-]+)\.s3\.amazonaws\.com",
@@ -93,7 +137,7 @@ REGEX_PATTERNS = {
     
     # --- Specialized Tools ---
     "New Relic License Key": r"NRAL-[a-f0-9]{20,40}",
-    "Datadog API Key": r"[a-f0-9]{32}",
+    "Datadog API Key": r"\b[a-f0-9]{32}\b",
     "Artifactory API Key": r"AKC[a-zA-Z0-9]{10,}",
     "Jenkins Token": r"11[a-f0-9]{30}",
     "Docker Registry Token": r"docker_token\s*[:=]\s*[a-zA-Z0-9\-]{20,}",
@@ -104,50 +148,67 @@ REGEX_PATTERNS = {
 # =========================================================
 # 🔧 RUN COMMAND
 # =========================================================
-def run_cmd(cmd):
-    try:
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        return result.stdout.splitlines()
-    except:
-        return []
-
 
 # =========================================================
 # 🌐 PASSIVE URL COLLECTION
 # =========================================================
-def collect_urls(domain, base_latency=5):
-    print("[+] Collecting URLs (gau, waybackurls, getJS)")
-    
-    # Tool-specific timeouts
-    fast_timeout = get_tool_timeout(base_latency, "fast")
+def collect_urls(domain, targets, paths, base_latency=5):
+    """Collect JS-specific URLs via getJS. gau/waybackurls are handled by crawler.py."""
+    print("[+] Collecting JS URLs (getJS)")
+
     med_timeout = get_tool_timeout(base_latency, "medium")
 
-    urls = []
-    # gau
-    urls += run_cmd(f"/home/akram/go/bin/gau {domain} --threads {GAU_THREADS} --timeout {fast_timeout}")
-    # waybackurls
-    urls += run_cmd(f"/home/akram/go/bin/waybackurls {domain}")
-    # getJS
-    urls += run_cmd(f"/home/akram/go/bin/getJS --url {domain} --complete --threads {GETJS_THREADS} --timeout {med_timeout}")
+    # Use actual targets instead of just the root domain, if available
+    input_targets = targets if targets else [f"https://{domain}"]
+    fd, tmp_targets = tempfile.mkstemp()
+    with os.fdopen(fd, 'w') as f:
+        for t in input_targets:
+            f.write(f"{t}\n")
+            
+    try:
+        # getJS: discovers JS files linked from the target
+        getjs_urls = run_command(
+            [GETJS, "--input", tmp_targets, "--complete", "--timeout", str(med_timeout)],
+            timeout=med_timeout * 2,
+            cwd=paths['js']
+        )
+        getjs_urls = [u for u in getjs_urls if u.startswith("http")]
+    finally:
+        if os.path.exists(tmp_targets):
+            os.remove(tmp_targets)
 
-    return unique_list(urls)
+    # Save standalone getJS output
+    save_txt(f"{paths['js']}/getjs_raw.txt", getjs_urls)
+    print(f"  [getJS] {len(getjs_urls)} URLs")
+
+    return unique_list(getjs_urls)
 
 
 # =========================================================
 # 🕷️ ACTIVE CRAWLING
 # =========================================================
-def crawl_targets(targets, base_latency=5):
-    print("[+] Crawling targets (katana, gospider)")
-    
+def crawl_targets(targets, paths, base_latency=5):
+    """Active crawl with katana for JS discovery. gospider is handled by crawler.py."""
+    if not targets:
+        return []
+
+    print(f"[+] Crawling {len(targets)} targets (katana — JS-focused)...")
+
     heavy_timeout = get_tool_timeout(base_latency, "heavy")
 
-    urls = []
+    def crawl_single(t):
+        return run_command(
+            [KATANA, "-u", t, "-jc", "-kf", "all", "-c", str(KATANA_THREADS), "-d", str(KATANA_DEPTH), "-silent", "-timeout", str(heavy_timeout)],
+            timeout=heavy_timeout * 2,
+            cwd=paths['endpoints']
+        )
 
-    for t in targets:
-        # Optimized katana for JS discovery
-        urls += run_cmd(f"/home/akram/go/bin/katana -u {t} -jc -kf all -c {KATANA_THREADS} -d {KATANA_DEPTH} -silent -timeout {heavy_timeout}")
-        # Fixed gospider
-        urls += run_cmd(f"gospider -s {t} --depth {GOSPIDER_DEPTH} --no-redirect")
+    with ThreadPoolExecutor(max_workers=min(len(targets), 5)) as executor:
+        results = list(executor.map(crawl_single, targets))
+
+    urls = []
+    for r in results:
+        urls.extend(r)
 
     return unique_list(urls)
 
@@ -195,14 +256,21 @@ def download_js_files(js_urls, download_path, base_latency=5):
             
     try:
         # httpx -sr (save response) -srd (save response directory)
-        cmd = f"/home/akram/go/bin/httpx -l {tmp_urls} -sr -srd {download_path} -silent -threads {HTTPX_THREADS} -timeout {med_timeout}"
-        subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        
-        # NEW: Discover subdomains from discovered JS URLs using subjs
+        cmd = [HTTPX, "-l", tmp_urls, "-sr", "-srd", download_path, "-silent", "-threads", str(HTTPX_THREADS), "-timeout", str(med_timeout)]
+        run_command(cmd, cwd=os.path.dirname(download_path))
+
+        # Discover subdomains from discovered JS URLs using subjs
         print("[+] Extracting subdomains from JS URLs (subjs)")
-        subjs_cmd = f"/home/akram/go/bin/subjs -i {tmp_urls} | /home/akram/go/bin/anew"
-        subdomains = run_cmd(subjs_cmd)
-        return subdomains if subdomains else []
+        subjs_cmd = f"{SUBJS} -i {tmp_urls} | {ANEW}"
+        subdomains = run_command_shell(subjs_cmd, cwd=os.path.dirname(download_path))
+        subdomains = [s for s in (subdomains or []) if s.strip()]
+
+        # Save standalone subjs output
+        subjs_out = os.path.join(os.path.dirname(download_path), "subjs_raw.txt")
+        save_txt(subjs_out, subdomains)
+        print(f"  [subjs] {len(subdomains)} subdomains discovered")
+
+        return subdomains
     finally:
         if os.path.exists(tmp_urls):
             os.remove(tmp_urls)
@@ -212,49 +280,56 @@ def download_js_files(js_urls, download_path, base_latency=5):
 # 🔗 ENDPOINT EXTRACTION (SMART)
 # =========================================================
 def extract_endpoints(download_path):
-    print("[+] Extracting endpoints from downloaded JS (jsluice)")
+    print("[+] Extracting endpoints from downloaded JS (jsluice - BATCHED)")
     
     if not os.path.exists(download_path) or not os.listdir(download_path):
         return [], {}
 
-    endpoints_map = {} # endpoint -> source_file
+    endpoints_map = {} 
     
-    def process_file(f_path):
-        local_map = {}
-        try:
-            cmd = f"/home/akram/go/bin/jsluice urls -c 1 {f_path}"
-            result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-            for line in result.stdout.splitlines():
-                if not line.strip(): continue
-                data = json.loads(line)
-                url = data.get("url")
-                if url:
-                    if url not in local_map:
-                        local_map[url] = []
-                    rel_path = os.path.relpath(f_path, download_path)
-                    if rel_path not in local_map[url]:
-                        local_map[url].append(rel_path)
-        except:
-            pass
-        return local_map
-
+    mapping = load_js_url_mapping(download_path)
+    
     try:
         files = []
         for root, _, filenames in os.walk(download_path):
             for f in filenames:
                 files.append(os.path.join(root, f))
-
-        # Use ThreadPoolExecutor for high-speed parallel processing
-        with ThreadPoolExecutor(max_workers=JSLUICE_THREADS) as executor:
-            results = list(executor.map(process_file, files))
-
-        # Merge results
-        for res in results:
-            for url, paths in res.items():
-                if url not in endpoints_map:
-                    endpoints_map[url] = []
-                endpoints_map[url].extend(paths)
-                endpoints_map[url] = list(set(endpoints_map[url]))
+                
+        if not files:
+            return [], {}
+            
+        files_input = "\n".join(files)
+        cmd = [JSLUICE, "urls"]
+        from core.runner import run_command_with_input
+        res_lines = run_command_with_input(cmd, input_data=files_input, cwd=os.path.dirname(download_path))
+        
+        for line in res_lines:
+            if not line.strip(): continue
+            try:
+                data = json.loads(line)
+                url = data.get("url")
+                source_path = data.get("filename", data.get("source", "unknown"))
+                
+                if url:
+                    origin_url = get_remote_url(source_path, mapping)
+                    if origin_url:
+                        # If url is relative, make it absolute using the origin host
+                        if not url.startswith("http"):
+                            base_host = get_base_url(origin_url)
+                            if url.startswith("/"):
+                                url = base_host + url
+                            else:
+                                url = base_host + "/" + url
+                    
+                    if url not in endpoints_map:
+                        endpoints_map[url] = []
+                    
+                    # Store the clean origin URL as the source instead of the local path
+                    display_source = origin_url if origin_url else "unknown_source"
+                    if display_source not in endpoints_map[url]:
+                        endpoints_map[url].append(display_source)
+            except:
+                continue
 
     except Exception as e:
         print(f"[-] Error in extract_endpoints: {e}")
@@ -266,43 +341,86 @@ def extract_endpoints(download_path):
 # 🔑 SECRET DETECTION (LIGHT)
 # =========================================================
 def detect_secrets(download_path):
-    print("[+] Detecting secrets in downloaded JS (jsluice + Deep Regex)")
+    print("[+] Detecting secrets in downloaded JS (jsluice - BATCHED + Deep Regex)")
     
     if not os.path.exists(download_path) or not os.listdir(download_path):
         return [], {}
 
     secrets_map = {}
+    mapping = load_js_url_mapping(download_path)
     
-    def scan_file(f_path):
-        local_secrets = {}
-        rel_path = os.path.relpath(f_path, download_path)
-        
-        # 1. jsluice
-        try:
-            cmd = f"/home/akram/go/bin/jsluice secrets -c 1 {f_path}"
-            result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-            for line in result.stdout.splitlines():
+    # 1. BATCHED jsluice scan
+    try:
+        files = []
+        for root, _, filenames in os.walk(download_path):
+            for f in filenames:
+                files.append(os.path.join(root, f))
+                
+        if files:
+            files_input = "\n".join(files)
+            cmd = [JSLUICE, "secrets"]
+            from core.runner import run_command_with_input
+            res_lines = run_command_with_input(cmd, input_data=files_input, cwd=os.path.dirname(download_path))
+            for line in res_lines:
                 if not line.strip(): continue
-                data = json.loads(line)
-                secret = f"{data.get('kind')}: {data.get('data')}"
-                if secret not in local_secrets:
-                    local_secrets[secret] = []
-                local_secrets[secret].append(rel_path)
+                try:
+                    data = json.loads(line)
+                    secret = f"{data.get('kind')}: {data.get('data')}"
+                    source_path = data.get("filename", data.get("source", "unknown"))
+                    
+                    if secret not in secrets_map:
+                        secrets_map[secret] = []
+                    
+                    origin_url = get_remote_url(source_path, mapping)
+                    display_source = origin_url if origin_url else "unknown_source"
+                    if display_source not in secrets_map[secret]:
+                        secrets_map[secret].append(display_source)
+                except:
+                    continue
+    except Exception as e:
+        print(f"[-] Error in detect_secrets jsluice: {e}")
+
+    # 2. Deep Regex (controlled by DEEP_JS_SCAN setting)
+    if not DEEP_JS_SCAN:
+        print("  [!] DEEP_JS_SCAN disabled — skipping regex scan")
+        return list(secrets_map.keys()), secrets_map
+
+    def scan_file_regex(f_path):
+        local_secrets = {}
+        
+        # Skip overly large files to prevent OOM / ReDoS (jsluice already covers them)
+        try:
+            if os.path.getsize(f_path) > 3 * 1024 * 1024:  # 3 MB limit for regex
+                return local_secrets
         except:
             pass
 
-        # 2. Deep Regex
         try:
             with open(f_path, 'r', errors='ignore') as f:
                 content = f.read()
+                
+            # Chunk the content to avoid catastrophic backtracking on single-line minified files
+            chunk_size = 100 * 1024
+            overlap = 1024
+            
+            chunks = []
+            if len(content) > chunk_size:
+                for i in range(0, len(content), chunk_size - overlap):
+                    chunks.append(content[i:i+chunk_size])
+            else:
+                chunks = [content]
+
+            for chunk in chunks:
                 for name, pattern in REGEX_PATTERNS.items():
-                    matches = re.findall(pattern, content)
+                    matches = re.findall(pattern, chunk)
                     for m in matches:
                         if isinstance(m, tuple): m = m[1]
                         found = f"{name}: {m}"
                         if found not in local_secrets:
                             local_secrets[found] = []
-                        local_secrets[found].append(rel_path)
+                        origin_url = get_remote_url(f_path, mapping)
+                        display_source = origin_url if origin_url else "unknown_source"
+                        local_secrets[found].append(display_source)
         except:
             pass
         return local_secrets
@@ -313,9 +431,9 @@ def detect_secrets(download_path):
             files.append(os.path.join(root, f))
 
     with ThreadPoolExecutor(max_workers=JSLUICE_THREADS) as executor:
-        results = list(executor.map(scan_file, files))
+        regex_results = list(executor.map(scan_file_regex, files))
 
-    for res in results:
+    for res in regex_results:
         for secret, paths in res.items():
             if secret not in secrets_map:
                 secrets_map[secret] = []
@@ -337,6 +455,7 @@ def extract_js_intel(download_path, domain):
     domains = []
     subdomains = []
     api_routes = []
+    mapping = load_js_url_mapping(download_path)
     
     # Patterns for extraction
     domain_pattern = re.compile(r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]')
@@ -360,8 +479,14 @@ def extract_js_intel(download_path, domain):
                     else:
                         local_domains.append(d)
                 
-                # Extract API routes
-                local_api = [api.strip() for api in api_pattern.findall(content)]
+                # Extract API routes and resolve to absolute URLs using the origin host
+                origin_url = get_remote_url(f_path, mapping)
+                base_host = get_base_url(origin_url) if origin_url else f"https://{domain}"
+                
+                for api in api_pattern.findall(content):
+                    api = api.strip()
+                    if api:
+                        local_api.append(f"{base_host}{api}")
                 
         except:
             pass
@@ -385,28 +510,59 @@ def extract_js_intel(download_path, domain):
 # =========================================================
 # 🧬 XNLINKFINDER (DEEP DISCOVERY)
 # =========================================================
-def run_xnlinkfinder(js_files, paths, base_latency=5):
+def run_xnlinkfinder(domain, js_files, paths, base_latency=5):
     print("[+] Running xnLinkFinder for deep discovery")
     
     if not js_files:
         return []
-        
-    deep_timeout = get_tool_timeout(base_latency, "deep")
-    
-    js_list_file = f"{paths['js']}/js_list_for_xn.txt"
+
+    js_list_file = f"{paths['js']}/js_list_tmp.txt"
     out_file = f"{paths['js']}/xn_links.txt"
     
-    save_txt(js_list_file, js_files)
-    
+    with open(js_list_file, "w") as f:
+        for js in js_files:
+            f.write(f"{js}\n")
+            
     try:
-        # -i input list, -o output links, -sp output parameters, -t timeout, -d depth
-        cmd = f"/home/akram/.local/bin/xnLinkFinder -i {js_list_file} -o {out_file} -sp {paths['js']}/xn_params.txt -t {deep_timeout} -d {XNLINKFINDER_DEPTH}"
-        subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # -i input list, -o output links, -op output parameters, -t timeout, -d depth
+        # NEW: Added -sf {domain} as it is now mandatory in recent versions
+        deep_timeout = get_tool_timeout(base_latency, "deep")
+        cmd = [XNLINKFINDER, "-i", js_list_file, "-o", out_file, "-op", f"{paths['js']}/xn_params.txt", "-sf", domain, "-t", str(deep_timeout), "-d", str(XNLINKFINDER_DEPTH)]
+        run_command(cmd, timeout=deep_timeout * 2, cwd=paths['js'], debug_path=f"{paths['base']}/debug.txt")
         
         links = []
         if os.path.exists(out_file):
             with open(out_file, 'r') as f:
-                links = [line.strip() for line in f if line.strip()]
+                for line in f:
+                    ep = line.strip()
+                    if ep:
+                        # Reconstruct poisoned URLs containing local paths instead of discarding
+                        ep_lower = ep.lower()
+                        if "xn_params.txt" in ep_lower or ":////home/" in ep_lower or ":///home/" in ep_lower:
+                            if "xn_params.txt" in ep_lower:
+                                idx = ep_lower.find("xn_params.txt")
+                                rel_path = ep[idx + len("xn_params.txt"):]
+                                if not rel_path.startswith("/"):
+                                    rel_path = "/" + rel_path
+                                rel_path = rel_path.replace("/./", "/")
+                                ep = f"https://{domain}{rel_path}"
+                            elif ep_lower.startswith("http:///home/") or ep_lower.startswith(":////home/"):
+                                if domain in ep_lower:
+                                    idx = ep_lower.find(domain)
+                                    rel_path = ep[idx + len(domain):]
+                                    if not rel_path.startswith("/"):
+                                        rel_path = "/" + rel_path
+                                    rel_path = rel_path.replace("/./", "/")
+                                    ep = f"https://{domain}{rel_path}"
+                            
+                        # Make contextual using xnLinkFinder's output if possible,
+                        # but xnLinkFinder may just output relative links.
+                        if not ep.startswith("http"):
+                            if ep.startswith("/"):
+                                ep = f"https://{domain}{ep}"
+                            else:
+                                ep = f"https://{domain}/{ep}"
+                        links.append(ep)
         
         return links
     except Exception as e:
@@ -428,12 +584,13 @@ def probe_endpoints(endpoints, domain, paths, base_latency=5):
     tmp_in = f"{paths['js']}/tmp_endpoints.txt"
     tmp_out = f"{paths['js']}/probed_endpoints.json"
     
-    # Filter to keep only those that look like full URLs or paths for probing
+    # Filter to keep only those that look like full URLs for probing
     to_probe = []
     for ep in endpoints:
         if ep.startswith("http"):
             to_probe.append(ep)
         elif ep.startswith("/"):
+            # Fallback if any relative paths leaked
             to_probe.append(f"https://{domain}{ep}")
             
     if not to_probe:
@@ -443,8 +600,8 @@ def probe_endpoints(endpoints, domain, paths, base_latency=5):
     
     try:
         # Fast probe with httpx
-        cmd = f"/home/akram/go/bin/httpx -l {tmp_in} -status-code -silent -threads {HTTPX_THREADS} -json -o {tmp_out} -timeout {med_timeout}"
-        subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        cmd = [HTTPX, "-l", tmp_in, "-status-code", "-silent", "-threads", str(HTTPX_THREADS), "-json", "-o", tmp_out, "-timeout", str(med_timeout)]
+        run_command(cmd, cwd=paths['js'])
         
         probed = []
         if os.path.exists(tmp_out):
@@ -466,21 +623,23 @@ def probe_endpoints(endpoints, domain, paths, base_latency=5):
 # =========================================================
 # 🧠 MAIN JS ENUM
 # =========================================================
-def run_js_enum(domain, targets, paths, debug=False, base_latency=5):
+def run_js_enum(domain, targets, paths, debug=False, base_latency=5, extra_js=None):
     print("\n[+] JavaScript Enumeration (INTELLIGENCE LAYER)\n")
 
-    # 1. Passive URLs
-    passive_urls = collect_urls(domain, base_latency=base_latency)
+    # 1. Passive URLs (getJS only — gau/waybackurls handled by crawler.py)
+    passive_urls = collect_urls(domain, targets, paths, base_latency=base_latency)
 
     # 2. Active crawl
-    crawled_urls = crawl_targets(targets, base_latency=base_latency)
+    crawled_urls = crawl_targets(targets, paths, base_latency=base_latency)
 
     # 3. Merge & Filter Scope
     all_urls = unique_list(passive_urls + crawled_urls)
     scoped_urls = filter_scope(all_urls, domain)
 
-    # 4. Extract JS Files
+    # 4. Extract JS Files + merge any pre-collected JS from crawlers
     js_files = extract_js(scoped_urls)
+    if extra_js:
+        js_files = unique_list(js_files + extra_js)
 
     # 5. Download & Deep Extraction (with mapping)
     download_path = f"{paths['js']}/downloads"
@@ -494,7 +653,7 @@ def run_js_enum(domain, targets, paths, debug=False, base_latency=5):
     all_subdomains = unique_list((js_subdomains_from_urls if js_subdomains_from_urls else []) + int_subdomains)
 
     # 6. Deep extraction (xnLinkFinder)
-    xn_endpoints = run_xnlinkfinder(js_files, paths, base_latency=base_latency)
+    xn_endpoints = run_xnlinkfinder(domain, js_files, paths, base_latency=base_latency)
     endpoints = unique_list(endpoints + xn_endpoints + api_routes)
 
     # 7. Probe discovered endpoints
@@ -535,6 +694,52 @@ def run_js_enum(domain, targets, paths, debug=False, base_latency=5):
     
     save_json(f"{paths['js']}/intelligence_map.json", intelligence)
     save_json(f"{paths['js']}/probed_results.json", probed_results)
+
+    # ---------------------------------
+    # 🎯 SCORE JS FILES
+    # ---------------------------------
+    js_scores = []
+    # urlparse already imported at module level
+    for js_url in js_files:
+        try:
+            parsed = urlparse(js_url)
+            # httpx saves to <domain>/<path>
+            match_str = f"{parsed.netloc}{parsed.path}".strip("/")
+        except:
+            match_str = js_url
+
+        file_endpoints = 0
+        file_secrets = 0
+
+        # Count endpoints found in this file
+        for ep, sources in endpoints_map.items():
+            if any(match_str in src or src in match_str for src in sources):
+                file_endpoints += 1
+
+        # Count secrets found in this file
+        for sec, sources in secrets_map.items():
+            if any(match_str in src or src in match_str for src in sources):
+                file_secrets += 1
+
+        # Calculate score (0 if no intel)
+        score = score_js(js_url, file_endpoints, file_secrets)
+        if score > 0:
+            js_scores.append({
+                "url": js_url,
+                "score": score,
+                "endpoints": file_endpoints,
+                "secrets": file_secrets
+            })
+
+    # Sort descending
+    js_scores = sorted(js_scores, key=lambda x: x["score"], reverse=True)
+    save_json(f"{paths['js']}/js_scores.json", js_scores)
+
+    # Save readable scores
+    with open(f"{paths['js']}/js_scores.txt", "w") as f:
+        f.write(f"--- JS FILES RANKED BY INTELLIGENCE SCORE ---\n\n")
+        for item in js_scores:
+            f.write(f"[Score: {item['score']:>3}] {item['url']} (Endpoints: {item['endpoints']}, Secrets: {item['secrets']})\n")
 
     # 📝 SAVE DETAILED READABLE VERSIONS
     with open(f"{paths['js']}/secrets_detailed.txt", "w") as f:

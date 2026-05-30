@@ -1,13 +1,17 @@
 import subprocess
 import os
 from core.output import debug_log
-from config.settings import NUCLEI_RATE_LIMIT, NUCLEI_CONCURRENCY, NUCLEI_RETRIES
+from config.settings import NUCLEI_RATE_LIMIT, NUCLEI_CONCURRENCY, NUCLEI_RETRIES, NUCLEI_TIMEOUT
 from core.utils import get_tool_timeout
+from core.runner import run_command
+from config.tools import NUCLEI
 
 # =========================================================
 # 🚀 NUCLEI MODULE (SMART + LOW NOISE)
 # =========================================================
-def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=False, base_latency=5):
+def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=False, base_latency=5, bypass_waf=False):
+    if not targets:
+        return []
     print("\n[+] Running Nuclei (Smart Scan)\n")
     
     timeout = get_tool_timeout(base_latency, "deep")
@@ -18,10 +22,6 @@ def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=
     # Use provided values or fall back to defaults from settings
     rl = rate_limit if rate_limit else NUCLEI_RATE_LIMIT
     cc = concurrency if concurrency else NUCLEI_CONCURRENCY
-
-    if not targets:
-        print("[!] No targets for nuclei")
-        return []
 
     # output files
     targets_file = f"{paths['fuzzing']}/nuclei_targets.txt"
@@ -35,7 +35,7 @@ def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=
     try:
         # ✅ SMART Nuclei command with direct output saving from settings
         cmd = [
-            "nuclei",
+            NUCLEI,
             "-l", targets_file,
             "-severity", "medium,high,critical",
             "-rl", str(rl),
@@ -48,11 +48,13 @@ def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=
             "-o", results_file
         ]
 
-        result = subprocess.run(
+        if bypass_waf:
+            cmd.extend(["-H", "X-Forwarded-For: 127.0.0.1", "-H", "X-Originating-IP: 127.0.0.1"])
+
+        res_lines = run_command(
             cmd,
-            capture_output=True,
-            text=True,
-            timeout=timeout * 10 # Total scan timeout (much larger)
+            timeout=min(NUCLEI_TIMEOUT, 3600),
+            cwd=paths['fuzzing']
         )
 
         # ✅ Read results from file since nuclei saved them there
@@ -62,8 +64,7 @@ def run_nuclei(domain, targets, paths, rate_limit=None, concurrency=None, debug=
                 output_lines = [line.strip() for line in f if line.strip()]
 
         if debug:
-            debug_log("nuclei stdout", result.stdout)
-            debug_log("nuclei stderr", result.stderr)
+            debug_log("nuclei results", "\n".join(res_lines))
 
         # 📝 SAVE HUMAN-READABLE VULNERABILITY REPORT
         vuln_report = f"{paths['fuzzing']}/vulnerability_report.txt"

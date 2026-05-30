@@ -4,92 +4,156 @@ from core.output import save_txt, save_json, debug_log, unique_list
 from config.api_keys import CHAOS_KEY
 from config.wordlists import DNS_WORDLIST
 from config.settings import (
-    AMASS_TIMEOUT, AMASS_MAX_DNS_QUERIES, PUREDNS_RESOLVERS,
+    AMASS_TIMEOUT, AMASS_MAX_DNS_QUERIES, PUREDNS_RESOLVERS, PUREDNS_RATE_LIMIT,
     SUBFINDER_TIMEOUT, FINDOMAIN_THREADS, CRTSH_TIMEOUT,
     KNOCKPY_TIMEOUT, KNOCKPY_THREADS
 )
 import requests
-import json
 import re
 import time
 import os
 from modules.github_recon import github_subdomains
-from core.utils import get_tool_timeout
+from core.utils import get_tool_timeout, get_amass_timeout, get_api_timeout
+from config.tools import (
+    SUBFINDER, ASSETFINDER, FINDOMAIN, CHAOS, AMASS, 
+    SUBSCRAPER, KNOCKPY, PUREDNS, DNSX
+)
+from core.runner import run_command
 
 # =========================================================
 # ⚙️ SAFE COMMAND EXECUTION
 # =========================================================
-def run_cmd(cmd, timeout=6000):
-    try:
-        result = subprocess.run(
-            cmd,
-            shell=True,
-            capture_output=True,
-            text=True,
-            timeout=timeout
-        )
-        return result.stdout.splitlines()
-    except Exception as e:
-        debug_log(f"[ERROR] {cmd} → {e}")
-        return []
+
 
 
 # =========================================================
 # 🔍 TOOL WRAPPERS
 # =========================================================
-def subfinder(domain, base_latency=5):
-    timeout = get_tool_timeout(base_latency, "fast")
-    return run_cmd(f"subfinder -d {domain} -timeout {timeout} -silent -all")
+def subfinder(domain, paths, base_latency=5):
+    timeout = SUBFINDER_TIMEOUT
+    res = run_command([SUBFINDER, "-d", domain, "-timeout", str(timeout), "-silent", "-all"], timeout=timeout + 60, cwd=paths['subdomains'])
+    save_txt(f"{paths['subdomains']}/subfinder_raw.txt", res)
+    return res
 
 
-def assetfinder(domain):
-    return run_cmd(f"assetfinder --subs-only {domain}")
+def assetfinder(domain, paths):
+    res = run_command([ASSETFINDER, "--subs-only", domain], cwd=paths['subdomains'])
+    save_txt(f"{paths['subdomains']}/assetfinder_raw.txt", res)
+    return res
 
 
-def findomain(domain, base_latency=5):
-    # findomain doesn't have a direct timeout flag but we can set it via cmd
-    return run_cmd(f"findomain -t {domain} --threads {FINDOMAIN_THREADS} -q")
+def findomain(domain, paths, base_latency=5):
+    res = run_command([FINDOMAIN, "-t", domain, "-q"], cwd=paths['subdomains'])
+    save_txt(f"{paths['subdomains']}/findomain_raw.txt", res)
+    return res
 
 
-def chaos(domain):
-    # Chaos has no timeout/threads flags, runs as-is
-    return run_cmd(f"/home/akram/go/bin/chaos -d {domain} -silent -key {CHAOS_KEY}")
+def chaos(domain, paths):
+    res = run_command([CHAOS, "-d", domain, "-silent", "-key", CHAOS_KEY], cwd=paths['subdomains'])
+    save_txt(f"{paths['subdomains']}/chaos_raw.txt", res)
+    return res
 
 
-def amass_passive(domain, base_latency=5):
+def amass_passive(domain, paths, base_latency=5):
     print("[+] Running Amass (Passive - Optimized)")
-    timeout = get_tool_timeout(base_latency, "deep") # Amass is deep
-    return run_cmd(f"amass enum -passive -norecursive -timeout {timeout} -d {domain} -silent")
+    timeout_mins = get_amass_timeout(base_latency, is_active=False)
+    amass_dir = f"{paths['subdomains']}/amass_db_passive"
+    cmd_enum = [AMASS, "enum", "-d", domain, "-timeout", str(timeout_mins), "-silent", "-dir", amass_dir]
+    run_command(cmd_enum, timeout=(timeout_mins * 60) + 60, cwd=paths['subdomains'])
+    
+    cmd_subs = [AMASS, "subs", "-names", "-d", domain, "-dir", amass_dir]
+    res = run_command(cmd_subs, timeout=60, cwd=paths['subdomains'])
+    
+    # Filter out Amass v5 empty response message
+    if res and any("No names were discovered" in line for line in res):
+        res = []
+        
+    save_txt(f"{paths['subdomains']}/amass_passive_raw.txt", res)
+    return res
 
 
-def amass_active(domain, base_latency=5):
+def amass_active(domain, paths, base_latency=5):
     print("[+] Running Amass (Active Brute-force - Optimized)")
-    timeout = get_tool_timeout(base_latency, "deep")
-    return run_cmd(f"amass enum -active -brute -w {DNS_WORDLIST} -timeout {timeout} -max-dns-queries {AMASS_MAX_DNS_QUERIES} -d {domain} -silent")
+    timeout_mins = get_amass_timeout(base_latency, is_active=True)
+    w_flag = f"-w {DNS_WORDLIST}" if os.path.exists(DNS_WORDLIST) else ""
+    amass_dir = f"{paths['subdomains']}/amass_db_active"
+    
+    cmd_enum = [AMASS, "enum", "-active", "-brute", "-timeout", str(timeout_mins), "-d", domain, "-silent", "-dir", amass_dir]
+    if w_flag:
+        cmd_enum.insert(4, "-w")
+        cmd_enum.insert(5, DNS_WORDLIST)
+        
+    run_command(cmd_enum, timeout=timeout_mins * 60 + 60, cwd=paths['subdomains'])
+    
+    cmd_subs = [AMASS, "subs", "-names", "-d", domain, "-dir", amass_dir]
+    res = run_command(cmd_subs, timeout=60, cwd=paths['subdomains'])
+    
+    # Filter out Amass v5 empty response message
+    if res and any("No names were discovered" in line for line in res):
+        res = []
+        
+    save_txt(f"{paths['subdomains']}/amass_active_raw.txt", res)
+    return res
 
 
-def subscraper(domain):
-    # subscraper has no configurable timeout/threads flags
-    return run_cmd(f"python3 /opt/subscraper/subscraper.py -d {domain} -silent")
+def subscraper(domain, paths):
+    res = run_command(["python3", SUBSCRAPER, "-d", domain, "-silent"], cwd=paths['subdomains'])
+    save_txt(f"{paths['subdomains']}/subscraper_raw.txt", res)
+    return res
+
+def run_dnsx(domain, paths, base_latency=5):
+    print("[+] Running dnsx (Active Brute-force)")
+    timeout = get_tool_timeout(base_latency, "heavy")
+    w_flag = f"-w {DNS_WORDLIST}" if os.path.exists(DNS_WORDLIST) else ""
+    if not w_flag:
+        return []
+    safe_timeout = timeout * 3
+    cmd = [DNSX, "-d", domain, "-w", DNS_WORDLIST, "-t", "200", "-silent"]
+    
+    # Use resolvers if available to speed up and avoid local rate limits
+    if os.path.exists(PUREDNS_RESOLVERS):
+        cmd.extend(["-r", PUREDNS_RESOLVERS])
+        
+    res = run_command(cmd, timeout=safe_timeout, cwd=paths['subdomains'])
+    save_txt(f"{paths['subdomains']}/dnsx_raw.txt", res)
+    return res
 
 
 
 
 
 
-def run_crtsh(domain, base_latency=5, debug=False):
+def run_crtsh(domain, paths, base_latency=5, debug=False):
     print("[+] Running crt.sh")
 
     subs = set()
-    # Deep timeout for crt.sh as it often hangs
-    timeout = get_tool_timeout(base_latency, "deep")
+    # Specialized tight timeout for API calls
+    timeout = get_api_timeout(base_latency)
+    # Professional User-Agent to avoid crt.sh blocks
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36'
+    }
     url = f"https://crt.sh/?q=%25.{domain}&output=json"
 
     try:
-        r = requests.get(url, timeout=timeout)
+        # Increase timeout and add retry logic for crt.sh
+        for attempt in range(2):
+            try:
+                r = requests.get(url, headers=headers, timeout=CRTSH_TIMEOUT)
+                if r.status_code == 200:
+                    break
+                time.sleep(2)
+            except:
+                if attempt == 1: raise
+                time.sleep(5)
 
         if r.status_code != 200:
-            raise Exception(f"HTTP {r.status_code}")
+            print(f"[!] crt.sh HTTP {r.status_code} for {domain}")
+            return []
+
+        # Log a snippet of the response to see if it's a block page
+        if debug:
+            print(f"[DEBUG] crt.sh response snippet: {r.text[:100]}")
 
         if not r.text.strip():
             raise Exception("Empty response")
@@ -114,6 +178,7 @@ def run_crtsh(domain, base_latency=5, debug=False):
                         subs.add(m.strip())
 
         print(f"[+] crtsh: {len(subs)}")
+        save_txt(f"{paths['subdomains']}/crtsh_raw.txt", list(subs))
         return list(subs)
 
     except Exception as e:
@@ -129,10 +194,10 @@ def run_knockpy(domain, paths, base_latency=5, debug=False):
     output_file = f"{paths['subdomains']}/knockpy.json"
 
     try:
-        timeout = get_tool_timeout(base_latency, "heavy")
+        timeout = max(KNOCKPY_TIMEOUT, get_tool_timeout(base_latency, "heavy"))  # Use setting as floor
         # ✅ CLEAN command (NO shell redirection)
         cmd = [
-            "knockpy",
+            KNOCKPY,
             "-d", domain,
             "--recon",
             "--json",
@@ -140,14 +205,12 @@ def run_knockpy(domain, paths, base_latency=5, debug=False):
             "--threads", str(KNOCKPY_THREADS)
         ]
 
-        # ✅ WRITE DIRECTLY TO FILE
-        with open(output_file, "w") as f:
-            subprocess.run(
-                cmd,
-                stdout=f,
-                stderr=subprocess.DEVNULL,
-                timeout=None
-            )
+        # ✅ RUN WITH run_command to ensure proper environment
+        res = run_command(cmd, timeout=timeout * 2, cwd=paths['subdomains'])
+        
+        # knockpy saves to a file by itself if it didn't crash, but we want to be sure
+        if not os.path.exists(output_file) and res:
+            save_txt(output_file, res)
 
         # ✅ WAIT (VERY IMPORTANT)
         time.sleep(3)
@@ -213,7 +276,6 @@ import urllib.request
 def brute_force_subdomains(subs, domain, paths, debug=False):
     print("[+] Generating DNS permutations (Advanced Mode)")
     
-    # 📝 MASSIVE HIGH-PROBABILITY KEYWORDS (250+)
     words = [
         # --- Core & Common ---
         "api", "dev", "staging", "test", "v1", "v2", "admin", "dashboard", "portal", "internal", 
@@ -267,9 +329,9 @@ def brute_force_subdomains(subs, domain, paths, debug=False):
             permutations.add(f"{w}-{prefix}.{domain}")
             permutations.add(f"{prefix}-{w}.{domain}")
             
-            # Nested (e.g., api.dev.target.com)
+            # Nested (e.g., dev.api.target.com and api.dev.target.com)
             permutations.add(f"{w}.{sub}")
-            permutations.add(f"{sub}.{w}")
+            permutations.add(f"{prefix}.{w}.{domain}")
             
             # Concatenated (e.g., apidev.target.com)
             permutations.add(f"{w}{prefix}.{domain}")
@@ -287,7 +349,7 @@ def brute_force_subdomains(subs, domain, paths, debug=False):
     if not permutations:
         return []
         
-    perm_file = f"{paths['subdomains']}/permutations.txt"
+    perm_file = os.path.abspath(f"{paths['subdomains']}/permutations.txt")
     with open(perm_file, "w") as f:
         for p in permutations:
             f.write(p + "\n")
@@ -296,32 +358,70 @@ def brute_force_subdomains(subs, domain, paths, debug=False):
     if not os.path.exists(resolvers_file):
         try:
             print("[+] Downloading public resolvers for puredns")
+            os.makedirs(os.path.dirname(resolvers_file), exist_ok=True)
             urllib.request.urlretrieve("https://raw.githubusercontent.com/trickest/resolvers/main/resolvers.txt", resolvers_file)
         except Exception as e:
             if debug: print(f"[DEBUG] Failed to download resolvers: {e}")
             return []
             
-    out_file = f"{paths['subdomains']}/puredns.txt"
-    # puredns resolve with silence and quiet mode
-    cmd = f"/home/akram/go/bin/puredns resolve {perm_file} -r {resolvers_file} -w {out_file} -q"
+    out_file = os.path.abspath(f"{paths['subdomains']}/puredns.txt")
+    # puredns resolve with silence, quiet mode, and strict rate limiting
+    cmd = [PUREDNS, "resolve", perm_file, "-r", resolvers_file, "-w", out_file, "-q", "-l", str(PUREDNS_RATE_LIMIT)]
     
     try:
-        subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Give it a safe timeout, as millions of permutations could otherwise hang
+        run_command(cmd, timeout=3600)
         if os.path.exists(out_file):
             with open(out_file, "r") as f:
                 valid_subs = [line.strip() for line in f if line.strip() and domain in line]
             print(f"[+] puredns found {len(valid_subs)} hidden subdomains via permutations")
+            save_txt(f"{paths['subdomains']}/puredns_raw.txt", valid_subs)
             return valid_subs
     except Exception as e:
         if debug: print(f"[DEBUG] puredns error: {e}")
         
     return []
 
+def filter_wildcards(subs, domain, paths, debug=False):
+    print("\n[+] Filtering wildcard records & resolving active subdomains (puredns)")
+    if not subs:
+        return []
+        
+    resolvers_file = PUREDNS_RESOLVERS
+    if not os.path.exists(resolvers_file):
+        try:
+            print("[+] Downloading public resolvers for puredns")
+            os.makedirs(os.path.dirname(resolvers_file), exist_ok=True)
+            urllib.request.urlretrieve("https://raw.githubusercontent.com/trickest/resolvers/main/resolvers.txt", resolvers_file)
+        except Exception as e:
+            if debug: print(f"[DEBUG] Failed to download resolvers: {e}")
+            return subs
+            
+    input_file = os.path.abspath(f"{paths['subdomains']}/pre_filter.txt")
+    out_file = os.path.abspath(f"{paths['subdomains']}/resolved_clean.txt")
+    save_txt(input_file, subs)
+    
+    cmd = [PUREDNS, "resolve", input_file, "-r", resolvers_file, "-w", out_file, "-q", "-l", str(PUREDNS_RATE_LIMIT)]
+    try:
+        run_command(cmd, timeout=3600)
+        if os.path.exists(out_file):
+            with open(out_file, "r") as f:
+                valid = [line.strip() for line in f if line.strip() and domain in line]
+            print(f"[+] Wildcard filtering removed {len(subs) - len(valid)} dead/fake subdomains")
+            return valid
+    except Exception as e:
+        if debug: print(f"[DEBUG] puredns wildcard filter error: {e}")
+        
+    return subs
+
 # =========================================================
 # 🧹 CLEANING ENGINE
 # =========================================================
 def clean_subdomains(subs, domain):
     cleaned = set()
+    
+    # Strict FQDN regex
+    fqdn_regex = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$")
 
     for sub in subs:
         sub = sub.strip().lower()
@@ -336,6 +436,9 @@ def clean_subdomains(subs, domain):
             continue
 
         if "@" in sub:
+            continue
+            
+        if not fqdn_regex.match(sub):
             continue
 
         cleaned.add(sub)
@@ -354,41 +457,36 @@ def enumerate_subdomains(domain, paths, debug=False, base_latency=5):
     # ----------------------------
     # ⚡ FAST PASS (quick tools)
     # ----------------------------
-    results["subfinder"] = subfinder(domain, base_latency=base_latency)
-    results["assetfinder"] = assetfinder(domain)
-    results["findomain"] = findomain(domain, base_latency=base_latency)
+    results["subfinder"] = subfinder(domain, paths, base_latency=base_latency)
+    results["assetfinder"] = assetfinder(domain, paths)
+    results["findomain"] = findomain(domain, paths, base_latency=base_latency)
 
     # ----------------------------
     # 🔎 EXTENDED PASS
     # ----------------------------
-    results["chaos"] = chaos(domain)
-    results["amass_passive"] = amass_passive(domain, base_latency=base_latency)
-    results["crtsh"] = run_crtsh(domain, base_latency=base_latency)
-    results["subscraper"] = subscraper(domain)
-    results["github"] = github_subdomains(domain)
+    results["chaos"] = chaos(domain, paths)
+    results["amass_passive"] = amass_passive(domain, paths, base_latency=base_latency)
+    results["crtsh"] = run_crtsh(domain, paths=paths, base_latency=base_latency)
+    results["subscraper"] = subscraper(domain, paths)
+    results["github"] = github_subdomains(domain, paths)
 
     # ----------------------------
-    # 🧠 CONDITIONAL HEAVY TOOL
+    # 🧠 KNOCKPY
     # ----------------------------
-    total_fast = sum(len(v) for v in results.values())
-
-    if total_fast < 50:
-        print("[+] Running knockpy (low results fallback)")
-        results["knockpy"] = run_knockpy(domain, paths, base_latency=base_latency, debug=debug)
-    else:
-        results["knockpy"] = []
+    results["knockpy"] = run_knockpy(domain, paths, base_latency=base_latency, debug=debug)
 
     # ----------------------------
     # 💥 HEAVY ACTIVE PASS (Amass Active)
     # ----------------------------
     # We run this after passive to ensure we hit hidden subdomains
-    results["amass_active"] = amass_active(domain, base_latency=base_latency)
+    results["amass_active"] = amass_active(domain, paths, base_latency=base_latency)
+    results["dnsx"] = run_dnsx(domain, paths, base_latency=base_latency)
 
     # ----------------------------
-    # 🐞 DEBUG OUTPUT
+    # 📝 SAVE INDIVIDUAL TOOL RESULTS (MANDATORY)
     # ----------------------------
-    if debug:
-        for tool, data in results.items():
+    for tool, data in results.items():
+        if data:
             save_txt(f"{paths['subdomains']}/{tool}.txt", data)
 
     # ----------------------------
@@ -405,14 +503,17 @@ def enumerate_subdomains(domain, paths, debug=False, base_latency=5):
     final_subs = clean_subdomains(all_subs, domain)
 
     # ----------------------------
+    # 🛡️ WILDCARD FILTERING
+    # ----------------------------
+    final_subs = filter_wildcards(final_subs, domain, paths, debug)
+
+    # ----------------------------
     # 🧬 PERMUTATION (puredns)
     # ----------------------------
     hidden_subs = brute_force_subdomains(final_subs, domain, paths, debug)
     if hidden_subs:
         final_subs = unique_list(final_subs + hidden_subs)
         final_subs = clean_subdomains(final_subs, domain)
-
-    # (Removed redundant print as main.py handles the summary)
 
     # ----------------------------
     # 💾 SAVE

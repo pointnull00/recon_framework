@@ -1,26 +1,22 @@
 import os
 import requests
 import time
-from config.settings import HTTPX_TIMEOUT
+import shutil
+from config.settings import HTTPX_TIMEOUT, AMASS_TIMEOUT
+from config.tools import REQUIRED_TOOLS
 
-def ensure_dir(path):
-    if not os.path.exists(path):
-        os.makedirs(path)
-
-
-def get_output_paths(domain):
-    base = f"output/{domain}"
-    paths = {
-        "base": base,
-        "js": f"{base}/js",
-        "params": f"{base}/params",
-        "fuzz": f"{base}/fuzz"
-    }
-
-    for p in paths.values():
-        ensure_dir(p)
-
-    return paths
+def validate_tools():
+    """
+    Checks if all required tools are available and executable.
+    Returns a list of missing tools.
+    """
+    missing = []
+    for tool in REQUIRED_TOOLS:
+        # Check if it's an absolute path or in the system PATH
+        if not shutil.which(tool):
+            missing.append(tool)
+    
+    return missing
 
 def get_dynamic_timeout(target_url):
     """
@@ -42,19 +38,48 @@ def get_dynamic_timeout(target_url):
         print(f"    [!] Responsive check failed, using safe base: 5s")
         return 5
 
-def get_tool_timeout(base_latency, tool_type="medium"):
+def get_tool_timeout(base_latency, tool_type="medium", item_count=1):
     """
     Returns an ultra-safe, tool-specific timeout based on target responsiveness.
+    Always returns values in SECONDS.
     """
-    # Categorized multipliers and generous buffers for maximum reliability
+    # Categorized multipliers and balanced buffers
     configs = {
-        "fast":   {"multiplier": 2, "buffer": 25},  # gau, waybackurls, subjs (Fast but safe)
-        "medium": {"multiplier": 3, "buffer": 40},  # httpx, getJS, probing (Standard)
-        "heavy":  {"multiplier": 5, "buffer": 80},  # katana, gospider, arjun (Heavy lifting)
-        "deep":   {"multiplier": 10, "buffer": 240} # xnLinkFinder, nuclei, crt.sh (Deep mining)
+        "fast":   {"multiplier": 2, "buffer": 30},   # subfinder, assetfinder (Very quick)
+        "medium": {"multiplier": 3, "buffer": 60},   # httpx, getJS, probing (Standard)
+        "heavy":  {"multiplier": 5, "buffer": 300},  # katana, gospider, arjun (Heavy lifting)
+        "deep":   {"multiplier": 8, "buffer": 900}   # nuclei, xnLinkFinder (Deep scans)
     }
     
     cfg = configs.get(tool_type, configs["medium"])
-    timeout = (base_latency * cfg["multiplier"]) + cfg["buffer"]
     
-    return timeout
+    # Base timeout calculation
+    base_timeout = (base_latency * cfg["multiplier"]) + cfg["buffer"]
+    
+    # Scaling factor for batch tools (e.g. Katana running on multiple targets)
+    # Each additional item adds a small percentage of the base timeout
+    scaling_multiplier = 1 + (max(0, item_count - 1) * 0.05) # +5% per extra item
+    
+    timeout = base_timeout * scaling_multiplier
+    
+    # Floor to ensure minimum execution time
+    floor = 60 if tool_type in ["heavy", "deep"] else 30
+    
+    return int(max(floor, timeout))
+
+def get_amass_timeout(base_latency, is_active=False):
+    """
+    Returns Amass timeout in MINUTES based on settings.py.
+    """
+    # Use the global setting as the base, but add 10 mins if it's an active/brute scan
+    base_timeout = AMASS_TIMEOUT
+    if is_active:
+        base_timeout += 10
+        
+    return int(base_timeout)
+
+def get_api_timeout(base_latency):
+    """
+    Returns a tight timeout for simple web API calls (like crt.sh).
+    """
+    return int(max(10, min(60, (base_latency * 2) + 15)))
