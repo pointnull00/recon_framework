@@ -1,0 +1,40 @@
+{
+  "domain": "scanme.nmap.org",
+  "ip": [
+    "45.33.32.156",
+    "2600:3c01::f03c:91ff:fe18:bb2f"
+  ],
+  "http": [
+    200,
+    null,
+    "Apache/2.4.7 (Ubuntu)",
+    6974,
+    null,
+    "<!DOCTYPE html> <html lang=\"en\"> <head> <title>Go ahead and ScanMe!</title> <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"> <meta name=\"theme-color\" content=\"#2A0D45\"> <link rel=\"preload\" as=\"image\" href=\"/images/sitelogo.png\" imagesizes=\"168px\" imagesrcset=\"/images/sitelogo.png,",
+    null
+  ],
+  "https": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "ConnectError: All connection attempts failed"
+  ],
+  "cert": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "scan_notes": [
+    "AXFR on root domain: no-ns (0 NS checked)."
+  ],
+  "axfr": {
+    "domain": "scanme.nmap.org",
+    "status": "no-ns",
+    "checks": [],
+    "error": "NoAnswer: The DNS response does not contain an answer to the question: scanme.nmap.org. IN NS"
+  }
+}

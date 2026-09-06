@@ -1,0 +1,5164 @@
+[
+  {
+    "domain": "facebook.com",
+    "ip": [
+      "102.132.97.35",
+      "2a03:2880:f13b:83:face:b00c:0:25de"
+    ],
+    "http": [
+      301,
+      "https://facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ],
+    "scan_notes": [
+      "AXFR on root domain: failed (3 NS checked)."
+    ],
+    "axfr": {
+      "domain": "facebook.com",
+      "status": "failed",
+      "checks": [
+        {
+          "ns": "a.ns.facebook.com",
+          "status": "failed",
+          "record_count": null,
+          "error": "ValueError: "
+        },
+        {
+          "ns": "b.ns.facebook.com",
+          "status": "failed",
+          "record_count": null,
+          "error": "ValueError: "
+        },
+        {
+          "ns": "c.ns.facebook.com",
+          "status": "failed",
+          "record_count": null,
+          "error": "ValueError: "
+        }
+      ]
+    }
+  },
+  {
+    "domain": "0.facebook.com",
+    "ip": [
+      "102.132.97.37",
+      "2a03:2880:f13b:85:face:b00c:0:14c9"
+    ],
+    "http": [
+      301,
+      "https://0.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/?_rdr",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "about.et-ee.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://about.et-ee.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"CPGto2hY\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "about.es-es.es-es.prod.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://about.es-es.es-es.prod.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      500,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"vGrOaeUE\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "about.facebook.com",
+    "ip": [
+      "102.132.97.35",
+      "2a03:2880:f13b:83:face:b00c:0:25de"
+    ],
+    "http": [
+      301,
+      "https://about.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://about.meta.com/?utm_source=about.facebook.com&utm_medium=redirect",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "about.ru-ru.m.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://about.ru-ru.m.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"jf8ASR37\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ads.facebook.com",
+    "ip": [
+      "102.132.97.35",
+      "2a03:2880:f13b:83:face:b00c:0:25de"
+    ],
+    "http": [
+      301,
+      "https://ads.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.facebook.com/business",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "accountscenter.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://accountscenter.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.facebook.com/login.php?next=https%3A%2F%2Faccountscenter.facebook.com%2F",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "adsmanager.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://adsmanager.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fadsmanager.facebook.com%2Fadsmanager%2F%3Fnav_ref%3Dbiz_unified_f3_login_page_to_ads_manager&login_options%5B0%5D=FB&login_options%5B1%5D=SSO&login_options%5B2%5D=IG&config_ref=biz_login_tool_flavor_adsmanager",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "af-za.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://af-za.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      372661,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"af\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "aistudio.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://aistudio.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      9,
+      null,
+      "Not Found",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "4-edge-chat.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://4-edge-chat.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "am-et.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://am-et.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      381528,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"am\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "alpha.facebook.com",
+    "ip": [
+      "102.132.97.10",
+      "2a03:2880:f03b:a:face:b00c:0:4f5a"
+    ],
+    "http": [
+      301,
+      "https://alpha.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.alpha.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "an.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://an.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      37,
+      null,
+      "<span dir=\"ltr\">Page Not Found</span>",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "aegis.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://aegis.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ai.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ai.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://ai.meta.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "analytics.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://analytics.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.facebook.com/business/help/966883707418907",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "alf.facebook.com",
+    "ip": [
+      "192.168.16.27"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-ams2.facebook.com",
+    "ip": [
+      "57.144.222.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-ams4.facebook.com",
+    "ip": [
+      "57.145.4.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-arn2.facebook.com",
+    "ip": [
+      "31.13.72.10"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-akl1.facebook.com",
+    "ip": [
+      "31.13.78.21"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-bcn1.facebook.com",
+    "ip": [
+      "157.240.243.17"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-ber1.facebook.com",
+    "ip": [
+      "185.60.217.16"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-atl3.facebook.com",
+    "ip": [
+      "57.144.252.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-blr1.facebook.com",
+    "ip": [
+      "57.144.168.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-bru2.facebook.com",
+    "ip": [
+      "179.60.195.9"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-bos5.facebook.com",
+    "ip": [
+      "57.145.0.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-bog2.facebook.com",
+    "ip": [
+      "163.70.152.16"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-cdg4.facebook.com",
+    "ip": [
+      "185.60.219.21"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-ccu1.facebook.com",
+    "ip": [
+      "157.240.1.24"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-cph2.facebook.com",
+    "ip": [
+      "157.240.200.6"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-cgk1.facebook.com",
+    "ip": [
+      "157.240.208.6"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-cpt1.facebook.com",
+    "ip": [
+      "102.132.99.8"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-cgk2.facebook.com",
+    "ip": [
+      "57.144.100.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-del2.facebook.com",
+    "ip": [
+      "163.70.146.16"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-den2.facebook.com",
+    "ip": [
+      "57.144.104.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-det1.facebook.com",
+    "ip": [
+      "57.144.172.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-doh1.facebook.com",
+    "ip": [
+      "157.240.29.10"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-dub4.facebook.com",
+    "ip": [
+      "31.13.73.16"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-dfw5.facebook.com",
+    "ip": [
+      "57.144.218.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-fco2.facebook.com",
+    "ip": [
+      "157.240.231.25"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-dus1.facebook.com",
+    "ip": [
+      "157.240.27.15"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-fml1.facebook.com",
+    "ip": [
+      "57.144.116.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "api-video.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://api-video.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      403,
+      null,
+      null,
+      89,
+      null,
+      "{\"title\":\"Forbidden\",\"detail\":\"Path '' is reserved and cannot be accessed.\",\"status\":403}",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-fmx1.facebook.com",
+    "ip": [
+      "57.144.76.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "appxplore.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://appxplore.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "apps.p.facebook.com",
+    "ip": [
+      "102.132.97.22",
+      "2a03:2880:f03b:16:face:b00c:0:1ccb"
+    ],
+    "http": [
+      301,
+      "https://apps.p.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.p.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.p.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "aprco.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://aprco.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      923,
+      "https://aprco.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"EoTpd4M1\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-eze1.facebook.com",
+    "ip": [
+      "31.13.94.13"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ar-ar.vi-vn.en-gb.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ar-ar.vi-vn.en-gb.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"rsGJiVYp\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ar-ar.sv-se.youghaluniteda.f.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ar-ar.sv-se.youghaluniteda.f.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      338871,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"ar\" dir=\"rtl\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "badge.watchhousemdepisodesonline.comwww.ro-ro.fbjs.facebook.comwww.ro-ro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://badge.watchhousemdepisodesonline.comwww.ro-ro.fbjs.facebook.comwww.ro-ro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"KgKh96PM\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "bg-bg.ja-jp.ms-my.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://bg-bg.ja-jp.ms-my.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"qeGC9qcs\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "bnetbuilders.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://bnetbuilders.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "cldh.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://cldh.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "click.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://click.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      933,
+      "https://click.fbjs.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"X7KTtTuT\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de-de.alex.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://de-de.alex.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"t94HvfjK\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "da-dk.lm.prod.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://da-dk.lm.prod.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      326974,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"da\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de-de.da-dk.lite.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://de-de.da-dk.lite.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      326233,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"de\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de-de.es-es.f.b.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://de-de.es-es.f.b.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      324040,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"de\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-fra3.facebook.com",
+    "ip": [
+      "57.144.248.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de-de.google.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://de-de.google.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"uxnOeRU9\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "deliveroo.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://deliveroo.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      931,
+      "https://deliveroo.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"oITUrc0O\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "d.facebook.com",
+    "ip": [
+      "102.132.97.37",
+      "2a03:2880:f13b:85:face:b00c:0:14c9"
+    ],
+    "http": [
+      301,
+      "https://d.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/?_rdr",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "developer.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://developer.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://developers.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "de-de.vi-vn.lite.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://de-de.vi-vn.lite.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      326252,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"de\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "anycast-control-ext-shv-01-for2.facebook.com",
+    "ip": [
+      "57.144.128.152"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      404,
+      null,
+      null,
+      2854,
+      null,
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Facebook | Error</title> <meta charset=\"utf-8\"> <meta http-equiv=\"cache-control\" content=\"no-cache\"> <meta http-equiv=\"cache-control\" content=\"no-store\"> <meta http-equiv=\"cache-control\" content=\"max-age=0\"> <meta http-equiv=\"expires\" cont",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.fb.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "developers.es-la.th-th.ro-ro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://developers.es-la.th-th.ro-ro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"LkqUaqPw\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "developers.google.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://developers.google.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"g7NI7sJf\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "dreamstream.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://dreamstream.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "fb.alpha.facebook.com",
+    "ip": [
+      "102.132.97.10",
+      "2a03:2880:f03b:a:face:b00c:0:4f5a"
+    ],
+    "http": [
+      301,
+      "https://fb.alpha.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      929,
+      "https://fb.alpha.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"uCynGIrR\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.alpha.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "es-la.hi-in.fr-fr.pt-br.prod.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://es-la.hi-in.fr-fr.pt-br.prod.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      327427,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"es\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "fb.m.alpha.facebook.com",
+    "ip": [
+      "102.132.97.10",
+      "2a03:2880:f03b:a:face:b00c:0:4f5a"
+    ],
+    "http": [
+      301,
+      "https://fb.m.alpha.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://fb.m.alpha.workplace.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.alpha.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "gws-rds-external-readonly-uat.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://gws-rds-external-readonly-uat.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"nhX7q3Lr\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "hi-in.f1.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://hi-in.f1.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"pQnzvRb5\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "hendrick.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://hendrick.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      929,
+      "https://hendrick.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"hQ3Uzshc\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "internextern.vvv.facebook.com",
+    "ip": [
+      "102.132.97.9",
+      "2a03:2880:f03b:9:face:b00c:0:7c8d"
+    ],
+    "http": [
+      301,
+      "https://internextern.vvv.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.facebook.com/login/?next=https%3A%2F%2Finternextern.vvv.facebook.com%2F",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.extern.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "econt.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://econt.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      923,
+      "https://econt.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"EILnT8uU\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "itema.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://itema.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "it-it.ru-ru.es-es.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://it-it.ru-ru.es-es.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      325933,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"it\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "jabra.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://jabra.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ja-jp.vi-vn.zer.o.lite.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ja-jp.vi-vn.zer.o.lite.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      331882,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"ja\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "dev.facebook.com",
+    "ip": [
+      "10.110.199.9",
+      "2401:db00:30ff:ff2c:face:b00c:0:75c6"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "ko-kr.es-es.youghaluniteda.f.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ko-kr.es-es.youghaluniteda.f.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      328220,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"ko\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ko-kr.g.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ko-kr.g.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      327860,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"ko\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ko-kr.hi-in.th-th.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ko-kr.hi-in.th-th.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"OM5G1ORp\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ks-vendingtransactions-mq2.dns.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ks-vendingtransactions-mq2.dns.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "l.ro-ro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://l.ro-ro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"D7bVrQca\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "hr.facebook.com",
+    "ip": [
+      "10.110.151.5",
+      "2401:db00:ff:ff4f:face:b00c:0:75c6"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "interngraph.intern.facebook.com",
+    "ip": [
+      "10.110.159.14",
+      "2401:db00:ff:fff6:face:b00c:0:462d"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "m.alpha.facebook.com",
+    "ip": [
+      "102.132.97.10",
+      "2a03:2880:f03b:a:face:b00c:0:4f5a"
+    ],
+    "http": [
+      301,
+      "https://m.alpha.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.alpha.facebook.com/?_rdr",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.alpha.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ko-kr.ru-ru.m.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ko-kr.ru-ru.m.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"jMnKMw5h\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "m.developers.prod.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://m.developers.prod.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"vEQ1lff0\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "macquarie.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://macquarie.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      931,
+      "https://macquarie.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"wgVMr4EF\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "mail1.dns.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://mail1.dns.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "mailserver.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://mailserver.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"9V0CRH3P\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "movar.m.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://movar.m.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "latest.facebook.com",
+    "ip": [
+      "102.132.97.10",
+      "2a03:2880:f03b:a:face:b00c:0:4f5a"
+    ],
+    "http": [
+      301,
+      "https://latest.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.latest.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "mssql.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://mssql.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"V0rvOS2n\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "nccgroup.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://nccgroup.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      929,
+      "https://nccgroup.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"xDORf4Z4\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "ohiostate.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://ohiostate.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "oslo.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://oslo.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      921,
+      "https://oslo.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"7LuYz6GL\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "pl-pl.sr-rs.developers.prod.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://pl-pl.sr-rs.developers.prod.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      325061,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"pl\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.ar-ar.ja-jp.dns.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://portal.ar-ar.ja-jp.dns.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      500,
+      null,
+      null,
+      1543,
+      null,
+      "<?xml version=\"1.0\"?> <!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Error</title> <meta charset=\"utf-8\"/> <meta http-equiv=\"Cache-Control\" content=\"no-cache\"/> <meta name=\"robots\" content=\"noindex,nofollow\"/> <style> html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'V",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.dns.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://portal.dns.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      500,
+      null,
+      null,
+      1543,
+      null,
+      "<?xml version=\"1.0\"?> <!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Error</title> <meta charset=\"utf-8\"/> <meta http-equiv=\"Cache-Control\" content=\"no-cache\"/> <meta name=\"robots\" content=\"noindex,nofollow\"/> <style> html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'V",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.fr-fr.ro-ro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://portal.fr-fr.ro-ro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"5CwPGcle\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.ja-jp.hr-hr.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://portal.ja-jp.hr-hr.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"lGPCIy4x\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.pl-pl.es-es.roro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://portal.pl-pl.es-es.roro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"hFWkcrrU\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.ro-ro.fr-fr.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://portal.ro-ro.fr-fr.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"7ak5agyS\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "prod.new.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://prod.new.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "postmaster.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://postmaster.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"mxoxQszH\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "pt-br.hr-hr.google.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://pt-br.hr-hr.google.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"Grj7GPAl\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "portal.alpha.facebook.com",
+    "ip": [
+      "102.132.97.10",
+      "2a03:2880:f03b:a:face:b00c:0:4f5a"
+    ],
+    "http": [
+      301,
+      "https://portal.alpha.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://alpha.www.meta.com/portal/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.alpha.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "live-consistent.facebook.com",
+    "ip": [
+      "102.132.97.1",
+      "2a03:2880:f03b:0:face:b00c:0:1411"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "RemoteProtocolError: illegal request line"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ReadTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "domain": "pt-pt.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://pt-pt.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      326512,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"pt\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "qz-mm.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://qz-mm.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      371510,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"en\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "reykjavik.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://reykjavik.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      869,
+      "https://reykjavik.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"2ugRXZ89\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "rnib.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://rnib.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      859,
+      "https://rnib.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"oDzfTH5n\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "sd.facebook.com",
+    "ip": [
+      "102.132.97.37",
+      "2a03:2880:f13b:85:face:b00c:0:14c9"
+    ],
+    "http": [
+      301,
+      "https://sd.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      287,
+      null,
+      "{ \"error\": { \"message\": \"Unsupported get request. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", \"type\": \"GraphMethodException\", \"code\": 100, \"error_subcode\": 33, \"fbtrace_id\": \"AswUbPtXsSAKwovZK-3Y3Vc\" } }",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "servicerocket.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://servicerocket.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      877,
+      "https://servicerocket.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"2ycpjTiZ\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "sewa.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://sewa.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      859,
+      "https://sewa.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"PHasUV8Y\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "skyfirst.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://skyfirst.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      867,
+      "https://skyfirst.workplace.com/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"mXd7csVV\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "secure.alpha.facebook.com",
+    "ip": [
+      "102.132.97.26",
+      "2a03:2880:f03b:1b:face:b00c:0:6a97"
+    ],
+    "http": [
+      301,
+      "https://secure.alpha.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      67282,
+      "/?_fb_noscript=1",
+      "<!DOCTYPE html> <html lang=\"en\" id=\"facebook\" class=\"no_js\"> <head><meta charset=\"utf-8\" /><meta name=\"referrer\" content=\"default\" id=\"meta_referrer\" /><script nonce=\"oijRvKP0\">function envFlush(e){function t(t){for(var n in e)t[n]=e[n]}window.requireLazy?window.requireLazy([\"Env\"],t):(window.Env=wi",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.secure.alpha.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "sk-sk.da-dk.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://sk-sk.da-dk.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      327717,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"sk\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "star.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://star.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "star.c10r.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://star.c10r.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "vandervalk.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://vandervalk.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "sparkar.intern.facebook.com",
+    "ip": [
+      "102.132.97.9",
+      "2a03:2880:f03b:9:face:b00c:0:7c8d"
+    ],
+    "http": [
+      301,
+      "https://sparkar.intern.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.facebook.com/login/?next=https%3A%2F%2Fsparkar.intern.facebook.com%2F",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.intern.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "test.dns.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://test.dns.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "web.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://web.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      883,
+      "https://www.facebook.com/?_rdc=1&amp",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"YGpVS5Ay\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "vpn.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://vpn.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"ZUr56xlM\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "virusremoval.internmc.facebook.com",
+    "ip": [
+      "102.132.97.23",
+      "2a03:2880:f03b:17:face:b00c:0:420d"
+    ],
+    "http": [
+      301,
+      "https://virusremoval.internmc.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      302,
+      "https://www.facebook.com/login/?next=https%3A%2F%2Fvirusremoval.internmc.facebook.com%2F",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.internmc.facebook.com",
+      [
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "sql.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://sql.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"OvWhlMzK\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "wipro.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://wipro.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "wp.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://wp.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"Wgll6PIr\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "www.en-gb.ro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://www.en-gb.ro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"CXGEnf6K\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "www.facebook.com",
+    "ip": [
+      "102.132.97.35",
+      "2a03:2880:f13b:83:face:b00c:0:25de"
+    ],
+    "http": [
+      301,
+      "https://www.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      371504,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"en\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx.fbcd",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "www.ro-ro.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://www.ro-ro.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      400,
+      null,
+      null,
+      1542,
+      null,
+      "<!DOCTYPE html><html lang=\"en\" id=\"facebook\"><head><title>Error</title><meta charset=\"utf-8\" /><meta http-equiv=\"Cache-Control\" content=\"no-cache\" /><meta name=\"robots\" content=\"noindex,nofollow\" /><style nonce=\"ymoorMfN\">html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', '",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "z-m.facebook.com",
+    "ip": [
+      "102.132.97.37",
+      "2a03:2880:f13b:85:face:b00c:0:14c9"
+    ],
+    "http": [
+      301,
+      "https://z-m.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "zenika.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://zenika.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      903,
+      "https://work.facebook.com/work/company_selector/",
+      "<html><head><title>Redirecting...</title><script type=\"text/javascript\" nonce=\"ECffYrND\">/*<![CDATA[*/(function(){if(top!=self){try{if(parent!=top){throw 1;}var si_cj_d=[\"apps.facebook.com\",\"apps.beta.facebook.com\"];var href=top.location.href.toLowerCase();for(var i=0;i<si_cj_d.length;i++){if (href.",
+      null
+    ],
+    "cert": [
+      true,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "zh-cn.ff-ng.ja-jp.m.lite.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://zh-cn.ff-ng.ja-jp.m.lite.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      327147,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"zh-Hans\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "zh-cn.ja-jp.es-es.c.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://zh-cn.ja-jp.es-es.c.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      329332,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"zh-Hans\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "zh-cn.th-th.pt-br.prod.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://zh-cn.th-th.pt-br.prod.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      200,
+      null,
+      null,
+      329309,
+      null,
+      "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls __fb-light-mode\" lang=\"zh-Hans\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico\" data-badged-icon=\"https://static.xx.fbcdn.net/rsrc.php/yD/r/UJj0tgk-RrT.ico\" rel=\"shortcut icon\" href=\"https://static.xx",
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "www2.fbjs.facebook.com",
+    "ip": [
+      "102.132.97.18",
+      "2a03:2880:f03b:12:face:b00c:0:2"
+    ],
+    "http": [
+      301,
+      "https://www2.fbjs.facebook.com/",
+      "proxygen-bolt",
+      0,
+      null,
+      null,
+      null
+    ],
+    "https": [
+      301,
+      "https://www.fbjs.facebook.com/",
+      null,
+      0,
+      null,
+      null,
+      null
+    ],
+    "cert": [
+      false,
+      "2026-04-29",
+      "*.facebook.com",
+      [
+        "TLS 1.0",
+        "TLS 1.1",
+        "TLS 1.2",
+        "TLS 1.3"
+      ]
+    ]
+  },
+  {
+    "domain": "staging.scgraph.facebook.com",
+    "ip": [
+      "10.110.143.20",
+      "2401:db00:21ff:fffe:face:b00c:0:462d"
+    ],
+    "http": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "https": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "ConnectTimeout"
+    ],
+    "cert": [
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]

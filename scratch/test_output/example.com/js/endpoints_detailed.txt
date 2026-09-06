@@ -1,0 +1,5 @@
+--- ENDPOINTS DISCOVERED IN example.com ---
+
+ENDPOINT: https://iana.org/domains/example
+SOURCE:   https://example.com/dummy.js, unknown_source
+------------------------------

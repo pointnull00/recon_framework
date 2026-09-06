@@ -1,0 +1,5 @@
+admin
+admin_id
+debug
+id
+user_id

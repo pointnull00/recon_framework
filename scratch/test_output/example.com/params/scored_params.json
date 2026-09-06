@@ -1,0 +1,14 @@
+[
+    {
+        "endpoint": "https://example.com/api/v1/users?id=1",
+        "params": [
+            "id"
+        ],
+        "score": 6
+    },
+    {
+        "endpoint": "/api/v1/admin/debug",
+        "params": [],
+        "score": 3
+    }
+]
